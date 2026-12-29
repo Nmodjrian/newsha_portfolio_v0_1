@@ -34,9 +34,26 @@ home=f'''<section class="container homepage-hero"><div class="hero-copy"><div cl
 <a class="plain" href="research.html#publications">Browse publications ↗</a></section>
 <section class="container section">{head('Academic updates','Latest <i>news.</i>','Selected announcements and milestones.')} {news()}<a class="plain" href="research.html#news">More academic updates ↗</a></section></div>'''
 write('index.html','Research portfolio',home,True,False,[('city-layers.js',False)])
-about=intro('About me','The person<br><i>behind the science.</i>','My research is grounded in spatial thinking and curiosity about how people inhabit, experience and move through cities.')
-about+='''<section class="container section split"><div class="prose"><h2>Newsha Modjrian</h2><p>I am a doctoral researcher in Geoinformatics at Aalto University in the Department of Built Environment. My research interests include urban climate, sustainable mobility, accessibility, active travel, environmental exposure and spatial modelling.</p><p>My path began with urban planning and design in Iran, continued through the Erasmus Mundus MUrCS programme and brought me to doctoral research in Finland.</p><p>Travel, sketching, plants, baking and cooking are part of my life beyond research.</p><p class="status">Draft biography · first-person wording and details to review.</p><a class="plain" href="journey.html">Explore my academic journey ↗</a></div><div class="portrait-placeholder"><div><span class="label">Portrait</span><p>Reserved for your selected photograph.</p></div></div></section>'''
-about+=f'''<section class="container section">{head('Creative archive','From spaces<br>to <i>places.</i>','My earlier design work offers a different scale of spatial thinking.')}<div class="split"><a href="design.html"><img src="assets/cafe-entry.webp" alt="Original Arch Café interior visualisation from Newsha's 2020 project"></a><div class="prose"><h3 style="font-size:35px">Arch Café · 2020</h3><p>Interior architecture exploring a space for architects and planners to meet, work and exchange ideas.</p><a class="plain" href="design.html">View design archive ↗</a></div></div></section>'''
+bio=D['about']
+archive=D['archive']
+def personal_photo(photo):
+ caption=f"<figcaption>{E(photo['caption'])}</figcaption>" if photo.get('caption') else ''
+ return f"""<figure><img src="{E(photo['src'])}" alt="{E(photo['alt'])}">{caption}</figure>"""
+
+portrait=personal_photo(bio['portrait']) if bio.get('portrait') else ''
+about=f"""<div class="container biography">
+<header class="bio-opening"><div><div class="label">About me</div><h1>Newsha<br><i>Modjrian.</i></h1></div>
+<div><p>{E(bio['identity'])}</p><a class="plain" href="research.html">Research &amp; Publications ↗</a></div>{portrait}</header>
+<section class="bio-chapter"><h2>From Tehran to<br><i>Erasmus Mundus.</i></h2>
+<div><p>{E(bio['background'])}</p><a class="plain" href="journey.html">Academic Journey ↗</a></div></section>
+<section class="bio-chapter"><h2>Beyond <i>academia.</i></h2>
+<div><p>{E(bio['personal'])}</p></div></section>"""
+if bio['photos']:
+ about+='<div class="bio-photos">'+''.join(personal_photo(photo) for photo in bio['photos'])+'</div>'
+preview=archive['plates'][0]
+about+=f"""<section class="bio-archive"><div><div class="label">Design archive · {archive['year']}</div>
+<h2>{E(archive['title'])}</h2><p>{E(archive['intro'])}</p><a class="plain" href="design.html">Explore the project ↗</a></div>
+<img loading="lazy" src="{E(preview['src'])}" alt="{E(preview['alt'])}"></section></div>"""
 write('about.html','About Me',about)
 world=(P/'content/world-paths.html').read_text()
 def story(config,academic=False):
@@ -190,22 +207,36 @@ skills+=f"""<section class="container section skill-explorer">
 languages=''.join(f'<div><dt>{E(name)}</dt><dd>{E(level)}</dd></div>' for name,level in catalog['languages'])
 skills+=f"""<section class="container section skill-extras"><div><h2>Languages</h2>
 <p class="label">Self-reported</p><dl>{languages}</dl></div>"""
-certs=[c for c in catalog['certifications'] if c.get('authorConfirmed') is True]
+certs=catalog['certifications']
 if certs:
  skills+='<div class="credentials"><h2>Credentials</h2><p class="label">Membership, courses and workshops</p><dl>'
  for cert in certs:
-  skills+=f"""<div><dt>{E(cert['title'])}</dt><dd>{E(cert['issuer'])}<br>{E(cert['date'])}</dd></div>"""
+  provenance="Personally confirmed" if cert.get("authorConfirmed") is True else "LinkedIn-reported"
+  skills+=f"""<div><dt>{E(cert['title'])}</dt><dd>{E(cert['issuer'])}<br>{E(cert['date'])}<span>{provenance}</span></dd></div>"""
  skills+='</dl></div>'
 skills+='</section>'
 write('skills.html','Technical Skills',skills,scripts=[('skills.js',False)])
 notebook=intro('Notebook','Notes along<br><i>the way.</i>','A space for research reflections, learning in public and creative life beyond academia.')
 notebook+='''<section class="container section notebook"><article><div class="label">PhD diaries</div><h3>Life as a researcher</h3><p>Reflections on the doctoral journey, challenges and progress.</p><p class="small">No posts yet.</p></article><article><div class="label">Learning lab</div><h3>Methods &amp; learning</h3><p>New methods, code, modelling and scientific discoveries.</p><p class="small">No posts yet.</p></article><article><div class="label">Travel &amp; field notes</div><h3>Walking, looking, noticing</h3><p>Places, sketches and observations of everyday urban life.</p><p class="small">No posts yet.</p></article><article><div class="label">Beyond academia</div><h3>Creative life</h3><p>Design, plants, baking and cooking.</p><p class="small">No posts yet.</p><a class="plain" href="design.html">Arch Café design archive ↗</a></article></section>'''
 write('notebook.html','Notebook',notebook)
-design=intro('Creative archive · 2020','Arch <i>Café.</i>','A café imagined as a meeting, working and gathering place for architects and planners.')
-design+='''<section class="container section"><figure class="archive-hero"><img src="assets/cafe-entry.webp" alt="Original Arch Café design render"><figcaption>Interior design visualisation by Newsha Modjrian · 2020.</figcaption></figure></section><section class="container section split"><div><h2 style="font-size:45px">Designing <i>spaces.</i></h2></div><div class="prose"><p>Commercial café design, 72 m² with a 36 m² balcony. The project creates indoor, semi-outdoor and studio spaces with nature-inspired elements and flexible furniture.</p><p>Design: Newsha Modjrian<br>Supervisors: Prof. Reza Najafian and Prof. Ehsan Masoud</p></div></section><section class="container section gallery">'''
-for img,cap in [('cafe-window.webp','Window seating'),('cafe-table.webp','Shared table and upper level'),('cafe-facade.webp','Facade study'),('cafe-glass.webp','Indoor–outdoor threshold'),('cafe-diagram.webp','Spatial organisation diagram')]:
- design+=f'<figure><img loading="lazy" src="assets/{img}" alt="{E(cap)} — original Arch Café design"><figcaption>{E(cap)}</figcaption></figure>'
-design+='</section><section class="container section"><p class="status">Draft archive: confirm publication rights for any third-party materials depicted in the original renders before publishing.</p><a class="plain" href="about.html">← About Me</a></section>'
+def plate(index):
+ item=archive['plates'][index]
+ src=E(item['src'])
+ loading='lazy' if index else 'eager'
+ return f"""<figure><a href="{src}" aria-label="View full size: {E(item['alt'])}">
+ <img src="{src}" alt="{E(item['alt'])}" width="{item['width']}" height="{item['height']}" loading="{loading}"></a>
+ <figcaption><span>Fig. {index+1:02}</span>{E(item['caption'])}</figcaption></figure>"""
+
+details=''.join(f'<div><dt>{E(key)}</dt><dd>{E(value)}</dd></div>' for key,value in archive['details'])
+design=f"""<div class="container cafe">
+<header class="cafe-opening"><div><div class="label">Design archive · {archive['year']}</div>
+<h1>{E(archive['title'])}</h1></div><p>{E(archive['intro'])}</p></header>
+{plate(0)}
+<section class="cafe-study"><div><h2>Spatial <i>organisation.</i></h2>
+<p>{E(archive['description'])}</p><dl>{details}</dl></div>{plate(1)}</section>
+<section class="cafe-views"><h2>Inside the <i>café.</i></h2><div>{plate(2)}{plate(3)}</div>{plate(4)}</section>
+<section class="cafe-elevation"><h2>Façade <i>study.</i></h2>{plate(5)}</section>
+<a class="plain" href="about.html">← About Me</a></div>"""
 write('design.html','Design archive',design)
 cv=intro('Selected academic profile','Newsha<br><i>Modjrian.</i>','Doctoral researcher · Aalto University · Department of Built Environment')
 cv+=f'''<section class="container cv section"><p><a href="mailto:{E(profile['email'])}">{E(profile['email'])}</a> · <a href="{E(profile['profile'])}">Aalto profile ↗</a></p><button class="btn print">Print / Save as PDF</button><p class="status">Selected CV draft. Full dates, employment, qualifications and achievements still need to be added from your CV.</p><article><h2>Research interests</h2><p>Urban climate, sustainable mobility, active travel, accessibility, environmental exposure and spatial modelling.</p></article><article><h2>Academic background</h2><p>Aalto University · Doctoral researcher, Geoinformatics</p><p>Erasmus Mundus · Urban Climate and Sustainability (MUrCS)</p><p>University of Tehran · Undergraduate studies in Urban Planning</p></article><article><h2>Recognition</h2><p>2026 · <a href="{E(D['news'][0]['url'])}">Best Poster Award, Mobile Tartu.</a></p></article><article><h2>Selected outputs</h2>{pubs()}</article><article><h2>Professional experience</h2><p>Current and prior experiences are presented in the <a href="experience.html">professional experience map</a>. Complete dates and roles to confirm.</p></article></section>'''

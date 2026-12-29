@@ -25,7 +25,8 @@ No publishing action is automated in this draft; the GitHub workflow only valida
 ## Editing the site
 
 - `content/site.json` contains the editable profile, education and professional map locations, selected publications, news and skills.
-- Under `skills.categories`, maintain method descriptions, reported tools and application examples separately. Each application contains a label, description and link. Only add credentials to `skills.certifications` after confirming the title, issuer and date. Entries render when `authorConfirmed` is true. Preserve the supplied date precision.
+- Under `skills.categories`, maintain method descriptions, reported tools and application examples separately. Each application contains a label, description and link. Credentials are labelled LinkedIn-reported unless Newsha personally confirms an entry and its `authorConfirmed` value is set to true.
+- In `content/site.json`, set `about.portrait` to an image object with `src`, `alt` and an optional `caption`. Add the same type of object to `about.photos` for personal photographs. Leave the portrait null and the array empty to omit them. The `archive` entry supplies the project details, preview and full-size plates.
 - `content/city-layers.html` contains the interactive landing illustration markup; `assets/city-layers.js` contains its drawing and motion.
 - `tools/build.py` generates the nine HTML pages from the shared layout and structured content.
 - `assets/site.css` is the shared monochrome design system.

@@ -537,61 +537,61 @@
         "title": "Affiliate Member",
         "issuer": "IEMA",
         "date": "August 2021",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "European Green Capital 2021 Summer School",
         "issuer": "LAB University of Applied Sciences",
         "date": "June 2021",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Advanced Styling with Responsive Design",
         "issuer": "University of Michigan",
         "date": "November 2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Renewable Energy and Green Building Entrepreneurship",
         "issuer": "Duke University",
         "date": "November 2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Interactivity with JavaScript",
         "issuer": "University of Michigan",
         "date": "October 2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Introduction to CSS3",
         "issuer": "University of Michigan",
         "date": "September 2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "UX Design: From Concept to Prototype",
         "issuer": "University of Michigan",
         "date": "July 2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Introduction to User Experience Design",
         "issuer": "Georgia Institute of Technology",
         "date": "June 2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Advanced Professional Course in Interior Architecture",
         "issuer": "University of Tehran",
         "date": "2020",
-        "authorConfirmed": true
+        "authorConfirmed": false
       },
       {
         "title": "Author Workshop for Early Researchers — An Introduction to Scientific Publishing",
         "issuer": "Elsevier",
         "date": "December 2018",
-        "authorConfirmed": true
+        "authorConfirmed": false
       }
     ]
   },
@@ -626,6 +626,89 @@
         "role": "Project member",
         "summary": "How do carbon emissions from commuting vary within a city? MAPICO uses large datasets and Bayesian methods to map those differences at a fine spatial scale.",
         "url": "https://research.aalto.fi/en/projects/mapping-commute-related-carbon-emissions-with-high-spatial-resolu/"
+      }
+    ]
+  },
+  "about": {
+    "identity": "I am a doctoral researcher at Aalto University, working at the intersection of urban climate, sustainable mobility, accessibility and environmental exposure. I use spatial analysis and modelling to understand how the physical and environmental characteristics of cities shape people’s everyday experiences.",
+    "background": "My background spans urban studies, urban design and sustainable urban environments. Before embarking on my Erasmus Mundus journey, I studied at the University of Tehran and worked across urban planning, design and geospatial analysis.",
+    "personal": "Beyond academia, I enjoy travelling, sketching, exploring architectural design, caring for plants, baking and cooking. These interests are another way for me to observe, understand and appreciate the spaces and environments around me.",
+    "portrait": null,
+    "photos": []
+  },
+  "archive": {
+    "title": "Arch Café",
+    "year": 2020,
+    "intro": "I designed Arch Café as a place for architects and planners to meet, work and exchange ideas.",
+    "description": "The design brings together indoor seating, a semi-outdoor area and a studio. Flexible furniture allows the spaces to accommodate both individual work and gatherings.",
+    "details": [
+      [
+        "Project",
+        "Commercial café design"
+      ],
+      [
+        "Year",
+        "2020"
+      ],
+      [
+        "Area",
+        "72 m²"
+      ],
+      [
+        "Balcony",
+        "36 m²"
+      ],
+      [
+        "Design",
+        "Newsha Modjrian"
+      ],
+      [
+        "Supervisors",
+        "Prof. Reza Najafian and Prof. Ehsan Masoud"
+      ]
+    ],
+    "plates": [
+      {
+        "src": "assets/cafe-entry.webp",
+        "width": 1650,
+        "height": 899,
+        "caption": "The entrance, looking into the café.",
+        "alt": "A timber-framed entrance opens onto seating, plants and a staircase."
+      },
+      {
+        "src": "assets/cafe-diagram.webp",
+        "width": 1291,
+        "height": 922,
+        "caption": "Spatial organisation diagram and sequence of views.",
+        "alt": "Colour-coded axonometric diagram with exploded layers and six interior views below."
+      },
+      {
+        "src": "assets/cafe-window.webp",
+        "width": 1650,
+        "height": 928,
+        "caption": "Window seating.",
+        "alt": "A table beside the tall window, with shelving, plants and a wall of framed photographs."
+      },
+      {
+        "src": "assets/cafe-table.webp",
+        "width": 1650,
+        "height": 928,
+        "caption": "The shared table, seen from above.",
+        "alt": "Overhead view of the table and seating through the upper-level structure."
+      },
+      {
+        "src": "assets/cafe-glass.webp",
+        "width": 1650,
+        "height": 590,
+        "caption": "The threshold between inside and outside.",
+        "alt": "A wide glazed partition between the timber staircase and outdoor seating."
+      },
+      {
+        "src": "assets/cafe-facade.webp",
+        "width": 1650,
+        "height": 1101,
+        "caption": "Front elevation.",
+        "alt": "Monochrome elevation showing the glazed façade, entrance and two levels of seating."
       }
     ]
   }

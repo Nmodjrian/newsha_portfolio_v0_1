@@ -11,4 +11,4 @@ chapters.forEach((c,i)=>{const b=document.createElement('button');b.textContent=
 overview.addEventListener('click',()=>setMode('overview'));follow.addEventListener('click',()=>setMode('follow'));
 function scroll(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(performance.now()<lock)return;let mid=innerHeight*(innerWidth<851?.8:.52),distance=Infinity,best=0;steps.forEach((e,i)=>{let r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<distance){distance=d;best=i}});if(best!==current)choose(best)})}
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',()=>{map?.resize();scroll()});choose(0,false);
-makeMap(mapEl,status,places,chapters[0].points[0],p=>{let i=chapters.findIndex(c=>c.points.includes(p));if(i>=0)jump(i)}).then(m=>{map=m;applyMap(false)});
+makeMap(mapEl,status,places,chapters[0].points[0],p=>{let i=chapters.findIndex(c=>c.points.includes(p));if(i>=0)jump(i)},config.figureGround).then(m=>{map=m;applyMap(false)});

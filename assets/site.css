@@ -11,19 +11,8 @@
 .dark .paper-zone .label,.dark .paper-zone .muted{color:var(--muted)}
 .dark .paper-zone .section{border-color:var(--line)}
 
-/* Home · figure-ground plate */
+/* Home · city layers */
 .homepage-hero{min-height:0;padding-block:18px 26px}
-.home-map-wrap{padding:0}
-.home-map-wrap .map-shell{aspect-ratio:auto;height:clamp(420px,68svh,740px);background:#fafafa}
-.home-map-wrap .map-caption{flex-wrap:wrap;margin:8px 0 0;gap:4px 12px}
-.home-map-wrap .map-caption a{text-decoration:underline}
-.homepage-hero .viz-tabs{margin:0;gap:6px 20px}
-.homepage-hero .viz-tabs button{background:none;color:#bdbdbd;border:0;border-bottom:2px solid transparent;padding:10px 0;min-height:40px}
-.homepage-hero .viz-tabs button:is(:hover,[aria-pressed=true]){color:white;background:none;border-color:currentColor}
-#home-city-tabs{border-bottom:1px solid #444}
-#home-map .maplibregl-ctrl button{border:0;padding:0;color:#111;background-color:white}
-#home-map .maplibregl-ctrl button:hover{background-color:#ddd}
-#home-map .maplibregl-ctrl-attrib{color:#222}
 @media(min-width:851px){
   .homepage-hero{grid-template-columns:minmax(275px,.72fr) minmax(0,1.45fr)}
 }
@@ -31,8 +20,7 @@
   .homepage-hero{gap:4px;padding-block:18px}
   .homepage-hero h1{margin:15px 0}
   .hero-actions{margin:14px 0;gap:8px}
-  .home-map-wrap .map-shell{height:clamp(310px,95vw,55svh)}
-  #home-city-tabs{justify-content:space-between;column-gap:5px}
 }
-#home-map{position:absolute;inset:0}
-.home-map-wrap .map-shell:has(.ready) .map-fallback{visibility:hidden}
+
+#story-map{position:absolute;inset:0}
+#story-map .maplibregl-ctrl-bottom-left{bottom:30px}

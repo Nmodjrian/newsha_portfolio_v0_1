@@ -46,7 +46,7 @@
         "name": "Espoo",
         "lon": 24.83,
         "lat": 60.18,
-        "zoom": 13.1
+        "zoom": 14.4
       }
     ],
     "chapters": [
@@ -144,13 +144,14 @@
         ]
       },
       {
+        "confirmed": true,
         "short": "Espoo",
         "location": "Espoo, Finland",
         "heading": "Espoo",
         "title": "Doctoral Researcher",
         "kind": "Current research role",
-        "date": "Current · start date to confirm",
-        "body": "Doctoral researcher in Geoinformatics at Aalto University's Department of Built Environment. Your research interests connect urban climate, mobility, accessibility, environmental exposure and spatial modelling.",
+        "date": "Current",
+        "body": "Doctoral researcher in Geoinformatics at Aalto University's Department of Built Environment. My research interests connect urban climate, mobility, accessibility, environmental exposure and spatial modelling.",
         "tags": [
           "Geoinformatics",
           "Urban climate",

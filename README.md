@@ -30,7 +30,7 @@ No publishing action is automated in this draft; the GitHub workflow only valida
 - `assets/site.css` is the shared monochrome design system.
 - `assets/cartography.js` and `assets/story.js` provide OSM-based maps, chapter-based camera motion, markers and the figure-ground view.
 - `assets/cafe-*.webp` are Newsha's 2020 Arch Café renders from the supplied portfolio.
-- Set `confirmed: true` only for experience chapters with a verified appointment and location. Only those chapters and their places are published on the professional map.
+- The career timeline (`assets/career.js`) uses experience chapters in descending end-date order. Reuse a place index for roles in the same location. Label province examples with `context`. Use `points: []` and `location: "Not listed"` for unmapped roles.
 - After editing the template or data, run `python3 tools/build.py` and `python3 tools/validate.py`, then commit the regenerated pages.
 - A full framework such as Astro and selective React components can be added later if useful. The working draft is dependency-light to preserve the existing HTML prototypes and simplify the GitHub Pages setup.
 

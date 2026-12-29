@@ -32,6 +32,9 @@ for name,p in parsed.items():
 data=json.loads((P/'content/site.json').read_text())
 for key in ('academic','experience'):
  for ch in data[key]['chapters']:
+  if key=='experience' and ch['location']=='Not listed':
+   if ch['points']:errors.append('Unlocated role has a map point')
+   continue
   if not ch['points'] or any(p<0 or p>=len(data[key]['places']) for p in ch['points']):errors.append(f'{key}: invalid points')
 if errors:raise SystemExit('\n'.join(errors))
 print(f'Validated {len(pages)} HTML pages, internal links, anchors, headings, image alt text, and map chapter references.')

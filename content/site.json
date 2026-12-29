@@ -13,153 +13,169 @@
   "experience": {
     "places": [
       {
-        "name": "Golestan",
-        "lon": 54.44,
-        "lat": 36.85,
-        "zoom": 11
-      },
-      {
-        "name": "Tehran",
-        "lon": 51.39,
-        "lat": 35.7,
-        "zoom": 11
-      },
-      {
-        "name": "Nastola",
-        "lon": 25.93,
-        "lat": 60.95,
-        "zoom": 13.1
-      },
-      {
-        "name": "Bristol",
-        "lon": -2.59,
-        "lat": 51.45,
-        "zoom": 13.1
+        "name": "Espoo",
+        "lon": 24.83,
+        "lat": 60.18,
+        "zoom": 14.4
       },
       {
         "name": "Glasgow",
         "lon": -4.25,
         "lat": 55.86,
-        "zoom": 13.1
+        "zoom": 14.4
       },
       {
-        "name": "Espoo",
-        "lon": 24.83,
-        "lat": 60.18,
+        "name": "Bristol",
+        "lon": -2.59,
+        "lat": 51.45,
         "zoom": 14.4
+      },
+      {
+        "name": "Nastola",
+        "lon": 25.93,
+        "lat": 60.95,
+        "zoom": 14.4
+      },
+      {
+        "name": "Golestan Province",
+        "lon": 54.44,
+        "lat": 36.85,
+        "zoom": 14.4,
+        "context": "Gorgan"
+      },
+      {
+        "name": "Tehran Province",
+        "lon": 51.39,
+        "lat": 35.7,
+        "zoom": 14.4,
+        "context": "Tehran"
       }
     ],
     "chapters": [
       {
-        "short": "Golestan",
-        "location": "Golestan, Iran",
-        "heading": "Golestan",
-        "title": "Early professional experience",
-        "kind": "Location confirmed · details pending",
-        "date": "Dates to confirm",
-        "body": "Your public LinkedIn listing includes professional entries in Golestan Province. Individual organisations, roles and responsibilities are still to be confirmed.",
-        "tags": [
-          "Add organisation",
-          "Add role",
-          "Add contributions"
-        ],
-        "source": "https://fi.linkedin.com/in/newshamodjrian",
-        "sourceName": "LinkedIn profile",
+        "date": "Nov 2023–Present",
+        "organisation": "Aalto University",
+        "title": "Doctoral Researcher",
+        "location": "Espoo, Uusimaa, Finland",
+        "body": "I joined Aalto University as a doctoral researcher in Geoinformatics in the Department of Built Environment.",
         "points": [
           0
         ]
       },
       {
-        "short": "Tehran",
-        "location": "Tehran, Iran",
-        "heading": "Tehran",
-        "title": "Urban planning, design & GIS",
-        "kind": "Previous practice · details pending",
-        "date": "Dates to confirm",
-        "body": "Your MUrCS author biography describes prior work in GIS consulting, design and planning. LinkedIn lists several entries in Tehran Province; the individual employers and assignments need your confirmation.",
-        "tags": [
-          "GIS consulting",
-          "Design",
-          "Urban planning"
-        ],
-        "source": "https://www.theseus.fi/bitstream/10024/791456/5/LAB_2023_MUrCS.pdf#page=14",
-        "sourceName": "MUrCS author biography",
+        "date": "Nov 2022–Nov 2023",
+        "organisation": "Glasgow Caledonian University",
+        "title": "Researcher",
+        "location": "Glasgow, Scotland, United Kingdom",
+        "body": "I studied outdoor thermal comfort across a region, simulated microclimates and used machine learning to predict changes in heat stress at local and city scales.",
         "points": [
           1
         ]
       },
       {
-        "short": "Nastola",
-        "location": "Nastola, Finland",
-        "heading": "Nastola",
-        "title": "Nastola Church Village",
-        "kind": "Summer internship",
-        "date": "During MUrCS · exact dates to confirm",
-        "body": "As part of a MUrCS collaboration with the City of Lahti, you and your colleagues presented a development plan for Nastola Church Village.",
-        "tags": [
-          "Local development",
-          "Collaborative planning"
-        ],
-        "source": "https://www.theseus.fi/bitstream/10024/791456/5/LAB_2023_MUrCS.pdf#page=14",
-        "sourceName": "MUrCS proceedings",
+        "date": "Nov 2022–Oct 2023",
+        "organisation": "Sustrans",
+        "title": "Senior Technical Officer",
+        "location": "City of Bristol, England, United Kingdom",
+        "body": "I developed a workflow for collecting, managing and analysing stakeholder input for 20-year Network Development Plans in southern England. I also used spatial analysis to support Local Cycling and Walking Infrastructure Plans.",
         "points": [
           2
         ]
       },
       {
-        "short": "Bristol",
-        "location": "Bristol, United Kingdom",
-        "heading": "Bristol",
-        "title": "Professional experience",
-        "kind": "Location confirmed · details pending",
-        "date": "Dates to confirm",
-        "body": "Bristol appears as a location in your public LinkedIn experience listing. The role, organisation and activities are not available in the indexed record.",
-        "tags": [
-          "Add organisation",
-          "Add responsibilities"
-        ],
-        "source": "https://fi.linkedin.com/in/newshamodjrian",
-        "sourceName": "LinkedIn profile",
+        "date": "Jun 2021–Aug 2021",
+        "organisation": "Lahden kaupunki / City of Lahti",
+        "title": "Summer Intern",
+        "location": "Nastola, Päijät-Häme, Finland",
+        "body": "I contributed to a proposed master plan for Nastola Church Village. The plan aimed to support a healthy, inclusive community while respecting the village’s environmental and cultural heritage.",
         "points": [
           3
         ]
       },
       {
-        "short": "Glasgow",
-        "location": "Glasgow, United Kingdom",
-        "heading": "Glasgow",
-        "title": "SHAPE Sustainability Impact Projects",
-        "kind": "Academic collaboration",
-        "date": "2022",
-        "body": "Working with fellow Glasgow Caledonian University students, you participated in a project exploring how the university could engage young people in disadvantaged communities. The team received funding to develop its proposal.",
-        "tags": [
-          "Community engagement",
-          "Sustainability",
-          "Collaborative research"
-        ],
-        "source": "https://murcs.eu/news-blog/shape-sustainability-impact-projects/",
-        "sourceName": "MUrCS project record",
+        "date": "Nov 2019–Jun 2021",
+        "organisation": "Freelance",
+        "title": "Freelance Interior Designer",
+        "location": "Not listed",
+        "body": "I designed residential and commercial interiors.",
+        "points": []
+      },
+      {
+        "date": "Feb 2018–Jan 2021",
+        "organisation": "Behshar Tarh Golestan Consulting Engineers",
+        "title": "Urban Planner and Designer",
+        "location": "Golestan Province, Iran",
+        "body": "I advised on Gorgan’s detailed plan and worked on neighbourhood regeneration in the Mohtasham District. I also studied the costs, feasibility and environmental impact of Apadana Road, worked on plans for new cities in Golestan Province and managed GIS resources.",
         "points": [
           4
         ]
       },
       {
-        "confirmed": true,
-        "short": "Espoo",
-        "location": "Espoo, Finland",
-        "heading": "Espoo",
-        "title": "Doctoral Researcher",
-        "kind": "Current research role",
-        "date": "Current",
-        "body": "Doctoral researcher in Geoinformatics at Aalto University's Department of Built Environment. My research interests connect urban climate, mobility, accessibility, environmental exposure and spatial modelling.",
-        "tags": [
-          "Geoinformatics",
-          "Urban climate",
-          "Active mobility",
-          "Accessibility"
-        ],
-        "source": "https://www.aalto.fi/en/people/newsha-modjrian",
-        "sourceName": "Aalto University profile",
+        "date": "Jan 2020–Jun 2020",
+        "organisation": "Faam Zirsakht Engineering Consultant",
+        "title": "Urban Researcher",
+        "location": "Tehran Province, Iran",
+        "body": "I used network analysis to study flows and connections between rural villages in Golestan and Mazandaran as part of regional development research.",
+        "points": [
+          5
+        ]
+      },
+      {
+        "date": "Oct 2018–Jan 2019",
+        "organisation": "MAAB Consulting Engineers",
+        "title": "Researcher",
+        "location": "Tehran Province, Iran",
+        "body": "I worked on a framework for regulating coastal land use along Iran’s Caspian Sea coast. I reviewed international land-use planning practices and waterfront guidelines.",
+        "points": [
+          5
+        ]
+      },
+      {
+        "date": "Feb 2018–Nov 2018",
+        "organisation": "Sama Tabib Golestan Gastroenterology Clinic",
+        "title": "Assistant Financial Manager",
+        "location": "Golestan Province, Iran",
+        "body": "I worked on financial strategy and long-term planning, reviewed accounts and reports, and prepared activity reports and financial forecasts.",
+        "points": [
+          4
+        ]
+      },
+      {
+        "date": "Nov 2017–Feb 2018",
+        "organisation": "Part Consulting Architects, Planners and Engineers",
+        "title": "Urban Designer and GIS Expert",
+        "location": "Tehran Province, Iran",
+        "body": "I contributed to planning and placemaking for public spaces in Tehran’s District 22. I developed sustainability proposals for the master plan and prepared schematic designs, GIS analyses, technical reports and presentations.",
+        "points": [
+          5
+        ]
+      },
+      {
+        "date": "Feb 2016–Sep 2016",
+        "organisation": "University of Tehran",
+        "title": "Graduate Research Assistant",
+        "location": "Tehran Province, Iran",
+        "body": "I assisted with research on passenger satisfaction with private-sector bus services in Tehran.",
+        "points": [
+          5
+        ]
+      },
+      {
+        "date": "Nov 2015–Mar 2016",
+        "organisation": "PARAMADAN Consulting Engineers",
+        "title": "Urban designer and GIS Expert",
+        "location": "Tehran Province, Iran",
+        "body": "I led urban planning work under the project leadership for Ayatollah Saeedi Square in Tehran’s District 14 and developed an implementation framework for sustainable public space.",
+        "points": [
+          5
+        ]
+      },
+      {
+        "date": "Jun 2015–Sep 2015",
+        "organisation": "Rah Shahr International Group",
+        "title": "Research Assistant",
+        "location": "Tehran Province, Iran",
+        "body": "I collaborated on the redesign of Madaaen Street in Tehran and reviewed NACTO guidance for the project.",
         "points": [
           5
         ]

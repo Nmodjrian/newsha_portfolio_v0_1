@@ -60,28 +60,42 @@ for chapter in D['academic']['chapters']:
   journey+=f'<p><strong>{E(period)} · {E(institution)}</strong><br>{E(degree["degree"])}</p>'
 journey+='''<a class="plain" href="cv.html">Academic CV ↗</a></section></div>'''
 write('journey.html','Academic Journey',journey,True,True,[('story.js',True)])
-# Only publish confirmed role/location pairs, including in the embedded map data.
-def confirmed_experience(source):
- chapters=[]
- places=[]
- for chapter in source['chapters']:
-  if chapter.get('confirmed') is not True:
-   continue
-  points=[]
-  for index in chapter['points']:
-   place=source['places'][index]
-   if place not in places:
-    places.append(place)
-   points.append(places.index(place))
-  chapters.append({**chapter,'points':points})
- return dict(places=places,chapters=chapters,figureGround=True)
-
-roles=confirmed_experience(D['experience'])
-experience=intro('Professional Experience','Working across<br><i>places.</i>','Explore the streets, buildings and green spaces around my work. The map shows urban context at an approximate location.')
-if roles['chapters']:
- experience+=story(roles)
-experience+='''<div class="paper-zone"><section class="container story-end"><a class="plain" href="cv.html">Academic CV ↗</a></section></div>'''
-write('experience.html','Professional Experience',experience,True,bool(roles['chapters']),[('story.js',True)] if roles['chapters'] else [])
+# Professional timeline. Source order follows the most recent end date.
+places=D['experience']['places']
+roles=D['experience']['chapters']
+groups=[r['points'][0] if r['points'] else -1 for r in roles]
+options=''
+for index,place in enumerate(places+[{'name':'Location unlisted'}]):
+ key=index if index<len(places) else -1
+ options+=f'<option value="{key}">{E(place["name"])} ({groups.count(key)})</option>'
+cards=''
+for i,(role,key) in enumerate(zip(roles,groups)):
+ location=role['location'] if key>=0 else 'Location unlisted'
+ cards+=f"""<li data-place="{key}">
+ <details{' open' if i==0 else ''}>
+ <summary><span class="label">{E(role['date'])}</span>
+ <span class="career-role">{E(role['title'])}</span>
+ <span class="career-org">{E(role['organisation'])}</span>
+ <span class="career-place">{E(location)}</span></summary>
+ <p>{E(role['body'])}</p></details></li>"""
+experience=intro('Professional Experience','Working across<br><i>places.</i>','From urban planning and design to mobility and climate research. Explore overlapping appointments by date or filter by location. The map shows reported role locations, with example cities for provinces. Open a role to read about the work and its project sites.')
+experience+=f"""<section class="container story career" aria-label="Career timeline">
+<aside class="story-panel" aria-label="Location explorer">
+<div class="career-tools" hidden><label for="career-filter">Location</label>
+<select id="career-filter"><option value="all">All roles ({len(roles)})</option>{options}</select>
+<button id="career-overview" aria-pressed="false">Overview</button></div>
+<div class="map-shell"><div class="map-fallback"><svg viewBox="164 20 85 43" role="img" aria-label="Regional overview of listed locations">
+<g fill="#e1e0da" stroke="#969690" stroke-width=".08">{world}</g>
+<g id="career-pins">{''.join(f'<circle cx="{180+place["lon"]}" cy="{90-place["lat"]}" r=".55" fill="#777"/>' for place in places)}</g></svg></div>
+<div id="story-map" class="map-container" inert aria-hidden="true" aria-label="Urban figure-ground map"></div>
+<div class="career-unmapped" hidden>Freelance design<br><small>No location listed</small></div></div>
+<div id="career-context" role="status">Approximate locations</div>
+<div class="map-caption"><span id="map-source">Regional overview</span><span>Approximate locations</span></div>
+</aside>
+<ol class="career-list">{cards}</ol></section>
+<script type="application/json" id="career-data">{json.dumps(places,ensure_ascii=False)}</script>
+<div class="paper-zone"><section class="container story-end"><a class="plain" href="cv.html">Academic CV ↗</a></section></div>"""
+write('experience.html','Professional Experience',experience,True,True,[('career.js',True)])
 research=intro('Research & Publications','Cities in<br><i>motion.</i>','Researching the relationship between urban environments, human movement and environmental exposure.')
 research+=f'''<section class="container section">{head('Research themes','Questions and <i>methods.</i>','My research interests connect five complementary areas.')}<div class="themes">'''
 research+=''.join(theme(*item) for item in themes)

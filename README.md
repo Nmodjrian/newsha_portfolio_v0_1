@@ -28,7 +28,7 @@ No publishing action is automated in this draft; the GitHub workflow only valida
 - Under `skills.categories`, maintain method descriptions, reported tools and application examples separately. Each application contains a label, description and link. Credentials are labelled LinkedIn-reported unless Newsha personally confirms an entry and its `authorConfirmed` value is set to true.
 - In `content/site.json`, set `about.portrait` to an image object with `src`, `alt` and an optional `caption`. Add the same type of object to `about.photos` for personal photographs. Leave the portrait null and the array empty to omit them. The `archive` entry supplies the project details, preview and full-size plates.
 - `content/city-layers.html` contains the interactive landing illustration markup; `assets/city-layers.js` contains its drawing and motion.
-- `tools/build.py` generates the nine HTML pages from the shared layout and structured content.
+- `tools/build.py` generates the nine main HTML pages and any published Notebook articles from the shared layout and structured content.
 - `assets/site.css` is the shared monochrome design system.
 - `assets/cartography.js` and `assets/story.js` provide OSM-based maps, chapter-based camera motion, markers and the figure-ground view.
 - `assets/cafe-*.webp` are Newsha's 2020 Arch Café renders from the supplied portfolio.
@@ -43,3 +43,73 @@ See CONTENT_CHECKLIST.md. No fabricated posts, job details, skills ratings or re
 ## Geodata and credits
 
 Live maps use MapLibre GL JS and OpenFreeMap vector tiles derived from OpenStreetMap. Keep the visible attribution for OpenStreetMap contributors and the tile/style providers. Offline country outlines: Natural Earth (public domain). The displayed markers are approximate city or regional reference points, not exact workplaces. The MUrCS triangle represents the programme partnership, not a travel route.
+
+## Publishing a Notebook entry
+
+Write drafts and keep private images **outside the repository**, for example in
+`~/Documents/Notebook-drafts/`. Everything in the repository, including Markdown
+sources and unlinked media, can be served by GitHub Pages. Neither a draft status
+nor the site's noindex tag protects a file already placed here.
+
+1. Write a UTF-8 Markdown file outside the repository. Use a lowercase filename
+   with hyphens, such as `my-note.md`. This becomes `note-my-note.html`.
+   Start with the header below. Replace the bracketed fields with your own text.
+   Each line is a plain key and value, without quotation marks.
+2. Use exactly one category from **PhD Diary**, **Learning Notes**,
+   **Cities & Field Notes**, or **Beyond Academia**. Use an ISO date.
+   Omit `minutes` to hide the reading time. Omit all three image fields
+   for a text-only post. A cover requires descriptive alt text. Its caption is optional.
+
+````markdown
+---
+status: draft
+title: [Article title]
+date: YYYY-MM-DD
+category: Learning Notes
+minutes: 4
+cover: assets/notebook/[image-name].webp
+alt: [Describe the image]
+caption: [Caption and credit]
+---
+
+[Opening paragraph]
+
+## [Section heading]
+
+[Text with a reference to a source][1]
+
+```python
+# Your code here
+```
+
+## References
+
+1. [Descriptive source title][1]
+
+[1]: https://example.org/
+````
+
+3. Review the text, links, media rights and privacy. When ready, set
+   `status: published` in the approved copy. Copy **only that final file**
+   to `content/posts/` and any approved cover to `assets/notebook/`.
+   Leave future posts outside until their publication date. There is no scheduled publishing.
+4. Use Python 3 and Pandoc 3 on your PATH for builds with articles. The empty
+   site and the deployed pages need no Pandoc. The generator uses GitHub-flavoured
+   Markdown with raw HTML disabled. Start sections at `##` because the template
+   supplies the page title. Links and image paths are relative to the site root.
+
+```sh
+mkdir -p content/posts assets/notebook
+pandoc --version
+python3 tools/build.py
+python3 tools/validate.py
+python3 -m http.server 8000
+```
+
+5. Check the [local index](http://localhost:8000/notebook.html), article,
+   cover, references and navigation. Review the Git diff before committing
+   approved sources, assets, index and generated article pages together.
+   Newest entries appear first, with filename order breaking same-day ties.
+   To withdraw an entry, move its source and unused media outside the repository,
+   rebuild and validate. The build retires generated pages and updates adjacent
+   links. Withdrawal does not erase Git history or previously published copies.

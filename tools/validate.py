@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 from collections import Counter
 import json
+import journal
 P=Path(__file__).resolve().parents[1]
 class Parser(HTMLParser):
  def __init__(self): super().__init__();self.ids=[];self.refs=[];self.h1=0;self.missing_alt=[]
@@ -18,6 +19,14 @@ pages=list(P.glob('*.html'));parsed={}
 for f in pages:
  p=Parser();p.feed(f.read_text());parsed[f.name]=p
 errors=[]
+expected=set()
+for path, post in journal.sources(P):
+ if post is None:
+  errors.append(f'{path.name}: move draft, future or invalid source outside the repository')
+ else:
+  expected.add(post['url'])
+actual={f.name for f in pages if f.name.startswith('note-') and f.read_text().endswith(journal.MARK)}
+if actual!=expected:errors.append('Notebook pages differ from published sources. Rebuild the site.')
 for name,p in parsed.items():
  if p.h1!=1:errors.append(f'{name}: expected 1 h1, got {p.h1}')
  dup=[x for x,n in Counter(p.ids).items() if n>1]

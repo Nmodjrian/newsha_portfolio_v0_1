@@ -1,6 +1,7 @@
 """Generate the static portfolio from the shared layout and editable content."""
 from pathlib import Path
 import json,html
+import journal
 P=Path(__file__).resolve().parents[1]
 D=json.loads((P/'content/site.json').read_text())
 profile=D['profile']
@@ -216,9 +217,7 @@ if certs:
  skills+='</dl></div>'
 skills+='</section>'
 write('skills.html','Technical Skills',skills,scripts=[('skills.js',False)])
-notebook=intro('Notebook','Notes along<br><i>the way.</i>','A space for research reflections, learning in public and creative life beyond academia.')
-notebook+='''<section class="container section notebook"><article><div class="label">PhD diaries</div><h3>Life as a researcher</h3><p>Reflections on the doctoral journey, challenges and progress.</p><p class="small">No posts yet.</p></article><article><div class="label">Learning lab</div><h3>Methods &amp; learning</h3><p>New methods, code, modelling and scientific discoveries.</p><p class="small">No posts yet.</p></article><article><div class="label">Travel &amp; field notes</div><h3>Walking, looking, noticing</h3><p>Places, sketches and observations of everyday urban life.</p><p class="small">No posts yet.</p></article><article><div class="label">Beyond academia</div><h3>Creative life</h3><p>Design, plants, baking and cooking.</p><p class="small">No posts yet.</p><a class="plain" href="design.html">Arch Café design archive ↗</a></article></section>'''
-write('notebook.html','Notebook',notebook)
+write('notebook.html','Notebook',journal.build(P, layout, intro),scripts=[('notebook.js',False)])
 def plate(index):
  item=archive['plates'][index]
  src=E(item['src'])

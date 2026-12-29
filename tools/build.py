@@ -190,11 +190,11 @@ skills+=f"""<section class="container section skill-explorer">
 languages=''.join(f'<div><dt>{E(name)}</dt><dd>{E(level)}</dd></div>' for name,level in catalog['languages'])
 skills+=f"""<section class="container section skill-extras"><div><h2>Languages</h2>
 <p class="label">Self-reported</p><dl>{languages}</dl></div>"""
-certs=[c for c in catalog['certifications'] if c.get('verified') is True]
+certs=[c for c in catalog['certifications'] if c.get('authorConfirmed') is True]
 if certs:
- skills+='<div><h2>Verified certifications</h2><dl>'
+ skills+='<div class="credentials"><h2>Credentials</h2><p class="label">Membership, courses and workshops</p><dl>'
  for cert in certs:
-  skills+=f"""<div><dt>{E(cert['title'])}</dt><dd>{E(cert['issuer'])} · {E(cert['date'])}</dd></div>"""
+  skills+=f"""<div><dt>{E(cert['title'])}</dt><dd>{E(cert['issuer'])}<br>{E(cert['date'])}</dd></div>"""
  skills+='</dl></div>'
 skills+='</section>'
 write('skills.html','Technical Skills',skills,scripts=[('skills.js',False)])

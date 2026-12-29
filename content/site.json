@@ -532,7 +532,68 @@
         "Elementary"
       ]
     ],
-    "certifications": []
+    "certifications": [
+      {
+        "title": "Affiliate Member",
+        "issuer": "IEMA",
+        "date": "August 2021",
+        "authorConfirmed": true
+      },
+      {
+        "title": "European Green Capital 2021 Summer School",
+        "issuer": "LAB University of Applied Sciences",
+        "date": "June 2021",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Advanced Styling with Responsive Design",
+        "issuer": "University of Michigan",
+        "date": "November 2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Renewable Energy and Green Building Entrepreneurship",
+        "issuer": "Duke University",
+        "date": "November 2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Interactivity with JavaScript",
+        "issuer": "University of Michigan",
+        "date": "October 2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Introduction to CSS3",
+        "issuer": "University of Michigan",
+        "date": "September 2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "UX Design: From Concept to Prototype",
+        "issuer": "University of Michigan",
+        "date": "July 2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Introduction to User Experience Design",
+        "issuer": "Georgia Institute of Technology",
+        "date": "June 2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Advanced Professional Course in Interior Architecture",
+        "issuer": "University of Tehran",
+        "date": "2020",
+        "authorConfirmed": true
+      },
+      {
+        "title": "Author Workshop for Early Researchers — An Introduction to Scientific Publishing",
+        "issuer": "Elsevier",
+        "date": "December 2018",
+        "authorConfirmed": true
+      }
+    ]
   },
   "research": {
     "themes": [

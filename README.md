@@ -25,7 +25,7 @@ No publishing action is automated in this draft; the GitHub workflow only valida
 ## Editing the site
 
 - `content/site.json` contains the editable profile, education and professional map locations, selected publications, news and skills.
-- Under `skills.categories`, maintain method descriptions, reported tools and application examples separately. Each application contains a label, description and link. Only add credentials to `skills.certifications` after confirming the title, issuer and date. Entries render when `verified` is true.
+- Under `skills.categories`, maintain method descriptions, reported tools and application examples separately. Each application contains a label, description and link. Only add credentials to `skills.certifications` after confirming the title, issuer and date. Entries render when `authorConfirmed` is true. Preserve the supplied date precision.
 - `content/city-layers.html` contains the interactive landing illustration markup; `assets/city-layers.js` contains its drawing and motion.
 - `tools/build.py` generates the nine HTML pages from the shared layout and structured content.
 - `assets/site.css` is the shared monochrome design system.

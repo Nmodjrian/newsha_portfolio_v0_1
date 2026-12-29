@@ -137,3 +137,10 @@
 }
 .skill-jump{margin-top:16px;text-decoration:underline;text-underline-offset:4px}
 #skill-reading:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.skill-extras .credentials dl div{display:grid;grid-template-columns:1.3fr 1fr;align-items:start;gap:16px}
+.credentials dd{font-size:13px}
+@media(min-width:851px){.skill-extras:has(.credentials){grid-template-columns:1fr 2fr}}
+@media(max-width:550px){
+  .skill-extras .credentials dl div{grid-template-columns:1fr;gap:3px}
+  .credentials dd{text-align:left}
+}

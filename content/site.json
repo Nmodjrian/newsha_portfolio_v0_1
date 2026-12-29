@@ -390,52 +390,150 @@
       "detail": "Transactions in GIS published our article on predicting heat stress in Glasgow online."
     }
   ],
-  "skills": [
-    {
-      "name": "Spatial analysis",
-      "items": [
-        "GIS and geospatial data",
-        "Accessibility and network analysis"
+  "skills": {
+    "intro": "Explore the methods I use to study and design cities. The network groups tools and skills from my LinkedIn profile by topic. The examples describe documented work without assuming which software I used.",
+    "categories": [
+      {
+        "name": "Spatial analysis",
+        "description": "I use geographic data to examine how places connect and how people move between them.",
+        "methods": [
+          "GIS mapping",
+          "Network analysis",
+          "Spatial analysis"
+        ],
+        "tools": [
+          "ArcGIS",
+          "QGIS",
+          "TerrSet"
+        ],
+        "applications": [
+          [
+            "Sustrans",
+            "I used spatial analysis to support local cycling and walking infrastructure plans in southern England.",
+            "experience.html"
+          ],
+          [
+            "Faam Zirsakht",
+            "I analysed connections between rural villages in Golestan and Mazandaran using network analysis.",
+            "experience.html"
+          ]
+        ]
+      },
+      {
+        "name": "Urban climate",
+        "description": "Microclimate simulations help me explore how buildings and vegetation shape the thermal conditions people experience outdoors.",
+        "methods": [
+          "Microclimate simulation",
+          "Outdoor thermal comfort",
+          "Heat stress modelling"
+        ],
+        "tools": [
+          "ENVI-met"
+        ],
+        "applications": [
+          [
+            "Glasgow Caledonian University",
+            "I studied outdoor thermal comfort and simulated urban microclimates as a researcher in Glasgow.",
+            "experience.html"
+          ],
+          [
+            "Glasgow heat stress study",
+            "We examined greening scenarios for vacant and derelict land using microclimate simulations.",
+            "research.html#articles"
+          ]
+        ]
+      },
+      {
+        "name": "Data modelling",
+        "description": "I combine historical spatial data with machine learning to study urban environments.",
+        "methods": [
+          "Historical data integration",
+          "Machine learning",
+          "Artificial neural networks"
+        ],
+        "tools": [
+          "Python",
+          "MATLAB"
+        ],
+        "applications": [
+          [
+            "Glasgow heat stress study",
+            "We used artificial neural networks to predict temperatures as part of our study of heat stress in Glasgow.",
+            "research.html#articles"
+          ]
+        ]
+      },
+      {
+        "name": "Design & visualisation",
+        "description": "I use drawings, maps and spatial models to communicate design proposals at street, neighbourhood and interior scales.",
+        "methods": [
+          "Urban design",
+          "Spatial planning",
+          "Architectural visualisation"
+        ],
+        "tools": [
+          "AutoCAD",
+          "Rhinoceros",
+          "SketchUp",
+          "Twinmotion",
+          "Adobe Creative Suite"
+        ],
+        "applications": [
+          [
+            "Part Consulting",
+            "I prepared schematic designs and GIS analyses for public spaces in Tehran’s District 22.",
+            "experience.html"
+          ],
+          [
+            "Arch Café",
+            "The design archive shows my interior visualisations for Arch Café.",
+            "design.html"
+          ]
+        ]
+      },
+      {
+        "name": "Sustainability",
+        "description": "I consider environmental impacts when evaluating infrastructure proposals and developing urban plans.",
+        "methods": [
+          "Environmental assessment",
+          "Sustainable planning"
+        ],
+        "tools": [],
+        "reported": [
+          "Environmental Impact Assessment",
+          "Carbon Management",
+          "Sustainability Strategy"
+        ],
+        "applications": [
+          [
+            "Behshar Tarh Golestan",
+            "I worked on the environmental impact assessment for Apadana Road.",
+            "experience.html"
+          ],
+          [
+            "Part Consulting",
+            "I developed sustainability proposals for a master plan in Tehran.",
+            "experience.html"
+          ]
+        ]
+      }
+    ],
+    "languages": [
+      [
+        "Persian",
+        "Native or bilingual"
       ],
-      "evidence": "Research interests and earlier GIS consulting background. Specific software and proficiency levels to confirm."
-    },
-    {
-      "name": "Urban climate modelling",
-      "items": [
-        "Microclimate simulation",
-        "Thermal environments",
-        "ENVI-met"
+      [
+        "English",
+        "Full professional"
       ],
-      "evidence": "Methods reported in the Glasgow heat-stress publication."
-    },
-    {
-      "name": "Computational methods",
-      "items": [
-        "Machine learning",
-        "Artificial neural networks",
-        "Historical data integration"
-      ],
-      "evidence": "Methods reported in the Glasgow heat-stress publication."
-    },
-    {
-      "name": "Visualisation",
-      "items": [
-        "Cartography",
-        "Scientific figures",
-        "Spatial communication"
-      ],
-      "evidence": "Research and design practice; tool list to be confirmed."
-    },
-    {
-      "name": "Design & planning",
-      "items": [
-        "Urban planning",
-        "Urban design",
-        "Spatial and interior design"
-      ],
-      "evidence": "MUrCS author biography and the user-provided Arch Café project."
-    }
-  ],
+      [
+        "Spanish",
+        "Elementary"
+      ]
+    ],
+    "certifications": []
+  },
   "research": {
     "themes": [
       [

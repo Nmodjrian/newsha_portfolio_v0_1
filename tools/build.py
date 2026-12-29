@@ -156,8 +156,47 @@ for n in D['news']:
  <a href="{E(n['url'])}">{E(n['type'])} record ↗</a></article>"""
 research+='</section></div>'
 write('research.html','Research & Publications',research)
-skills=intro('Technical Skills','Tools for<br><i>understanding cities.</i>','Methods and design capabilities, linked to documented projects where evidence is available.')
-skills+='''<section class="container section split"><div><div class="skill-diagram" id="skill-graph" aria-label="Interactive skills network"></div><div class="skill-controls" id="skill-controls"></div></div><div class="skill-detail"><div class="label">Skill area</div><h3 id="skill-title">Spatial analysis</h3><div id="skill-items"></div><p id="skill-evidence"></p><p class="status">This is an initial taxonomy, not a proficiency assessment. The complete tools and methods list will be confirmed from your experience and CV.</p><a class="plain" href="research.html#publications">Explore related research ↗</a></div></section><script type="application/json" id="skill-data">'''+json.dumps(D['skills'],ensure_ascii=False).replace('</','<\/')+'</script>'
+# Render the complete reading view first. The interactive view reuses these articles.
+catalog=D['skills']
+categories=catalog['categories']
+nodes=[]
+buttons=''
+articles=''
+for i,area in enumerate(categories):
+ items=area['tools']+area.get('reported',[])
+ for item in items:
+  if item not in nodes: nodes.append(item)
+ targets=' '.join(str(nodes.index(item)) for item in items)
+ buttons+=f"""<button type="button" aria-controls="area-{i}" data-targets="{targets}">
+ <span aria-hidden="true">{i+1:02}</span>{E(area['name'])}</button>"""
+ applications=''.join(f'<li><a href="{E(url)}">{E(name)} ↗</a><p>{E(text)}</p></li>' for name,text,url in area['applications'])
+ reported=''.join(f'<h4>{label}</h4>{chips(area[key])}' for key,label in [('tools','Self-reported software'),('reported','Self-reported skills')] if area.get(key))
+ articles+=f"""<article class="skill-detail" id="area-{i}">
+ <h3>{E(area['name'])}</h3><p>{E(area['description'])}</p>
+ <h4>Methods</h4>{chips(area['methods'])}{reported}
+ <h4>Documented applications</h4><ul>{applications}</ul></article>"""
+skills=intro('Technical Skills','Tools for<br><i>understanding cities.</i>',E(catalog['intro']))
+skills+=f"""<section class="container section skill-explorer">
+<div class="skill-bar"><h2>Methods and <i>tools.</i></h2>
+<button id="skill-toggle" hidden aria-controls="skill-body">Show all as a list</button></div>
+<div id="skill-body"><div id="skill-graph" hidden>
+<div class="skill-axis label"><span>Choose a method</span><span>Reported skills &amp; tools</span></div>
+<div class="skill-diagram"><svg aria-hidden="true" focusable="false"></svg>
+<div id="skill-controls" role="group" aria-label="Method categories">{buttons}</div>
+<ul aria-hidden="true">{''.join(f'<li>{E(item)}</li>' for item in nodes)}</ul></div>
+<a class="skill-jump plain" href="#skill-reading">Read selected applications ↓</a></div>
+<div id="skill-reading" tabindex="-1">{articles}</div></div>
+<span role="status" class="visually-hidden" id="skill-status"></span></section>"""
+languages=''.join(f'<div><dt>{E(name)}</dt><dd>{E(level)}</dd></div>' for name,level in catalog['languages'])
+skills+=f"""<section class="container section skill-extras"><div><h2>Languages</h2>
+<p class="label">Self-reported</p><dl>{languages}</dl></div>"""
+certs=[c for c in catalog['certifications'] if c.get('verified') is True]
+if certs:
+ skills+='<div><h2>Verified certifications</h2><dl>'
+ for cert in certs:
+  skills+=f"""<div><dt>{E(cert['title'])}</dt><dd>{E(cert['issuer'])} · {E(cert['date'])}</dd></div>"""
+ skills+='</dl></div>'
+skills+='</section>'
 write('skills.html','Technical Skills',skills,scripts=[('skills.js',False)])
 notebook=intro('Notebook','Notes along<br><i>the way.</i>','A space for research reflections, learning in public and creative life beyond academia.')
 notebook+='''<section class="container section notebook"><article><div class="label">PhD diaries</div><h3>Life as a researcher</h3><p>Reflections on the doctoral journey, challenges and progress.</p><p class="small">No posts yet.</p></article><article><div class="label">Learning lab</div><h3>Methods &amp; learning</h3><p>New methods, code, modelling and scientific discoveries.</p><p class="small">No posts yet.</p></article><article><div class="label">Travel &amp; field notes</div><h3>Walking, looking, noticing</h3><p>Places, sketches and observations of everyday urban life.</p><p class="small">No posts yet.</p></article><article><div class="label">Beyond academia</div><h3>Creative life</h3><p>Design, plants, baking and cooking.</p><p class="small">No posts yet.</p><a class="plain" href="design.html">Arch Café design archive ↗</a></article></section>'''

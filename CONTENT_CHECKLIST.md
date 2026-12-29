@@ -6,7 +6,7 @@
 - [ ] Research & Publications: review the selected bibliography and MAPICO entry. Add scientific figures only with author approval, rights, alt text, captions and credits. Confirm any additional outputs and dataset or code identifiers.
 - [ ] News: verify each conference, award, academic visit and date before publishing; latest news appears on Home.
 - [ ] Professional Experience: review the 13 LinkedIn entries before publication. Keep provincial references distinct from work sites and project locations. Leave freelance design unmapped unless a location is supplied.
-- [ ] Technical Skills: confirm software, languages, scientific methods and evidence from relevant projects; no arbitrary proficiency percentages.
+- [ ] Technical Skills: keep profile-listed tools separate from application evidence. Verify credential titles, issuers and dates before including certifications.
 - [ ] Notebook: add original written entries and photos; categories currently have no published posts.
 - [ ] Design archive: approve Arch Café images and captions and check publication rights for any depicted third-party material.
 - [ ] CV: add complete education, work, research outputs, awards, professional service and other qualifications; supply approved PDF if desired.

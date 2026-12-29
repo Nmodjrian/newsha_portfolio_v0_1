@@ -54,7 +54,11 @@ export async function makeMap(container,status,places,initialIndex,onChoose=()=>
     function highlight(indices){markers.forEach((m,i)=>m.getElement().classList.toggle('active',indices.includes(i)))}
     function fly(index,animate=true){highlight([index]);let p=places[index];map.stop();const opts={center:[p.lon,p.lat],zoom:p.zoom||13.3,pitch:urban||reduced.matches?0:18,bearing:0,duration:duration(animate),essential:false};if(opts.duration===0)map.jumpTo(opts);else map.flyTo(opts)}
     function overview(indices=places.map((_,i)=>i),animate=true){highlight(indices);map.stop();const bounds=new ml.LngLatBounds();indices.forEach(i=>bounds.extend([places[i].lon,places[i].lat]));map.fitBounds(bounds,{padding:48,pitch:0,bearing:0,maxZoom:urban?12:10,duration:duration(animate)})}
-    function triangle(indices=[]){const id='journey-triangle';if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);if(indices.length===3){let coordinates=indices.map(i=>[places[i].lon,places[i].lat]);coordinates.push(coordinates[0]);map.addSource(id,{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates}}});map.addLayer({id,type:'line',source:id,paint:{'line-color':'#282828','line-width':2,'line-dasharray':[2,2]}})}}
+    function triangle(indices=[]){
+      if (!urban) markers.forEach((marker,i)=>{
+        marker.getElement().hidden = indices.length === 3 && !indices.includes(i);
+      });
+      const id='journey-triangle';if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);if(indices.length===3){let coordinates=indices.map(i=>[places[i].lon,places[i].lat]);coordinates.push(coordinates[0]);map.addSource(id,{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates}}});map.addLayer({id,type:'line',source:id,paint:{'line-color':'#282828','line-width':2,'line-dasharray':[2,2]}})}}
     return {map,fly,overview,triangle,resize:()=>map.resize()};
   }catch(error){clearTimeout(timer);status.textContent='Live map unavailable · offline preview';container.setAttribute('aria-hidden','true');if(map)map.remove();console.warn('Live cartography unavailable',error);return null}
 }

@@ -24,3 +24,8 @@
 
 #story-map{position:absolute;inset:0}
 #story-map .maplibregl-ctrl-bottom-left{bottom:30px}
+
+/* Academic Journey */
+.journey-degrees{margin:0;max-width:460px}
+.journey-degrees dt{border-top:1px solid var(--darkline);padding-top:12px;font:12px/1.5 var(--mono)}
+.journey-degrees dd{margin:4px 0 16px;color:#c5c5bf;font-size:15px}

@@ -212,8 +212,8 @@
         "heading": "Gorgan",
         "title": "Where it all began",
         "kind": "Early life and education",
-        "date": "Years to confirm",
-        "body": "I was born in Gorgan, where I completed high school before moving to Tehran for university.",
+        "date": "",
+        "body": "I was born in Gorgan and completed high school there.",
         "points": [
           0
         ]
@@ -222,22 +222,32 @@
         "short": "Tehran",
         "location": "Tehran, Iran",
         "heading": "Tehran",
-        "title": "Learning to understand space",
-        "kind": "Undergraduate education",
-        "date": "Dates to confirm",
-        "body": "I moved to Tehran to study urban planning at the University of Tehran. My interest in spatial design later developed through urban design and interior design projects.",
+        "title": "University of Tehran",
+        "kind": "Undergraduate and graduate studies",
+        "date": "2011–2018",
+        "body": "I moved to Tehran for university. After my bachelor’s in Urban Studies, I stayed at the University of Tehran for a master’s in Urban Design.",
         "points": [
           1
+        ],
+        "degrees": [
+          {
+            "period": "2011–2015",
+            "degree": "Bachelor's degree, Urban Studies"
+          },
+          {
+            "period": "2015–2018",
+            "degree": "Master's Degree, Urban Design"
+          }
         ]
       },
       {
         "short": "Glasgow",
         "location": "Glasgow, Scotland",
         "heading": "Glasgow",
-        "title": "Beyond borders",
-        "kind": "Erasmus Mundus Joint Master",
-        "date": "Dates to confirm",
-        "body": "My academic journey continued through the Erasmus Mundus MUrCS programme in Urban Climate and Sustainability, beginning in Glasgow.",
+        "title": "Moving to Glasgow",
+        "kind": "Erasmus Mundus",
+        "date": "",
+        "body": "I moved to Glasgow for the Erasmus Mundus MUrCS programme. At Glasgow Caledonian University, my studies focused on the sustainable urban environment.",
         "points": [
           2
         ]
@@ -245,26 +255,40 @@
       {
         "short": "MUrCS",
         "location": "Glasgow · Lahti · Huelva",
-        "heading": "Three cities",
-        "title": "One joint programme",
-        "kind": "Programme network",
-        "date": "Dates to confirm",
-        "body": "The programme brought together Glasgow Caledonian University, LAB University of Applied Sciences and the University of Huelva. The triangle represents the programme partnership, not a reconstruction of my travel itinerary.",
+        "heading": "MUrCS",
+        "title": "Three partner universities",
+        "kind": "Programme partnership",
+        "date": "January 2021–September 2022",
+        "body": "The triangle links the partner universities in Glasgow, Lahti and Huelva. All three degrees share the same programme dates. The lines show institutional links only.",
         "points": [
           2,
           3,
           4
         ],
-        "triangle": true
+        "triangle": true,
+        "degrees": [
+          {
+            "institution": "Glasgow Caledonian University",
+            "degree": "Master of Science (MS), Sustainable Urban Environment"
+          },
+          {
+            "institution": "LAB University of Applied Sciences",
+            "degree": "Master of Engineering (MEng), Urban Sustainability"
+          },
+          {
+            "institution": "Universidad de Huelva",
+            "degree": "Master of Science (MS), Environmental Technology"
+          }
+        ]
       },
       {
         "short": "Aalto",
         "location": "Espoo, Finland",
-        "heading": "Finland",
-        "title": "Understanding cities in motion",
-        "kind": "Doctoral research",
-        "date": "Current · start date to confirm",
-        "body": "My research journey continues at Aalto University, working in Geoinformatics in the Department of Built Environment.",
+        "heading": "Espoo",
+        "title": "Aalto University",
+        "kind": "Doctoral researcher appointment",
+        "date": "November 2023–Present",
+        "body": "I joined Aalto University as a doctoral researcher in November 2023. I work in Geoinformatics in the Department of Built Environment.",
         "points": [
           5
         ]

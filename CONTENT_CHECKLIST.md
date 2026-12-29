@@ -2,7 +2,7 @@
 
 - [ ] Homepage: approve title and research introduction; refine six-layer composition with real urban geometry and author-approved scientific material.
 - [ ] About Me: select portrait; confirm first-person biography and relevant personal details.
-- [ ] Academic Journey: verify exact institutions, degree titles, years, MUrCS mobility path, master's dissertation and PhD start.
+- [ ] Academic Journey: review the five profile-listed degrees and dates before publication. Confirm thesis titles, official MUrCS wording, LAB campus, mobility beyond Glasgow and PhD enrolment date. November 2023 refers to the Aalto appointment.
 - [ ] Research & Publications: add full publication list, DOI records, actual scientific figures, project descriptions and code/dataset identifiers.
 - [ ] News: verify each conference, award, academic visit and date before publishing; latest news appears on Home.
 - [ ] Professional Experience: provide full CV/LinkedIn Experience section. Confirm organisations, appointments, locations, dates and responsibilities. Bristol, Golestan and Tehran are locations or prior practice only; do not treat them as verified jobs.

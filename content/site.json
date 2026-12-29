@@ -1,0 +1,361 @@
+{
+  "profile": {
+    "name": "Newsha Modjrian",
+    "position": "Doctoral Researcher",
+    "institution": "Aalto University",
+    "department": "Department of Built Environment",
+    "group": "Geoinformatics",
+    "profile": "https://research.aalto.fi/en/persons/newsha-modjrian/",
+    "linkedin": "https://www.linkedin.com/in/newshamodjrian/",
+    "orcid": "https://orcid.org/0000-0003-0052-3226",
+    "email": "newsha.modjrian@aalto.fi"
+  },
+  "experience": {
+    "places": [
+      {
+        "name": "Golestan",
+        "lon": 54.44,
+        "lat": 36.85,
+        "zoom": 11
+      },
+      {
+        "name": "Tehran",
+        "lon": 51.39,
+        "lat": 35.7,
+        "zoom": 11
+      },
+      {
+        "name": "Nastola",
+        "lon": 25.93,
+        "lat": 60.95,
+        "zoom": 13.1
+      },
+      {
+        "name": "Bristol",
+        "lon": -2.59,
+        "lat": 51.45,
+        "zoom": 13.1
+      },
+      {
+        "name": "Glasgow",
+        "lon": -4.25,
+        "lat": 55.86,
+        "zoom": 13.1
+      },
+      {
+        "name": "Espoo",
+        "lon": 24.83,
+        "lat": 60.18,
+        "zoom": 13.1
+      }
+    ],
+    "chapters": [
+      {
+        "short": "Golestan",
+        "location": "Golestan, Iran",
+        "heading": "Golestan",
+        "title": "Early professional experience",
+        "kind": "Location confirmed · details pending",
+        "date": "Dates to confirm",
+        "body": "Your public LinkedIn listing includes professional entries in Golestan Province. Individual organisations, roles and responsibilities are still to be confirmed.",
+        "tags": [
+          "Add organisation",
+          "Add role",
+          "Add contributions"
+        ],
+        "source": "https://fi.linkedin.com/in/newshamodjrian",
+        "sourceName": "LinkedIn profile",
+        "points": [
+          0
+        ]
+      },
+      {
+        "short": "Tehran",
+        "location": "Tehran, Iran",
+        "heading": "Tehran",
+        "title": "Urban planning, design & GIS",
+        "kind": "Previous practice · details pending",
+        "date": "Dates to confirm",
+        "body": "Your MUrCS author biography describes prior work in GIS consulting, design and planning. LinkedIn lists several entries in Tehran Province; the individual employers and assignments need your confirmation.",
+        "tags": [
+          "GIS consulting",
+          "Design",
+          "Urban planning"
+        ],
+        "source": "https://www.theseus.fi/bitstream/10024/791456/5/LAB_2023_MUrCS.pdf#page=14",
+        "sourceName": "MUrCS author biography",
+        "points": [
+          1
+        ]
+      },
+      {
+        "short": "Nastola",
+        "location": "Nastola, Finland",
+        "heading": "Nastola",
+        "title": "Nastola Church Village",
+        "kind": "Summer internship",
+        "date": "During MUrCS · exact dates to confirm",
+        "body": "As part of a MUrCS collaboration with the City of Lahti, you and your colleagues presented a development plan for Nastola Church Village.",
+        "tags": [
+          "Local development",
+          "Collaborative planning"
+        ],
+        "source": "https://www.theseus.fi/bitstream/10024/791456/5/LAB_2023_MUrCS.pdf#page=14",
+        "sourceName": "MUrCS proceedings",
+        "points": [
+          2
+        ]
+      },
+      {
+        "short": "Bristol",
+        "location": "Bristol, United Kingdom",
+        "heading": "Bristol",
+        "title": "Professional experience",
+        "kind": "Location confirmed · details pending",
+        "date": "Dates to confirm",
+        "body": "Bristol appears as a location in your public LinkedIn experience listing. The role, organisation and activities are not available in the indexed record.",
+        "tags": [
+          "Add organisation",
+          "Add responsibilities"
+        ],
+        "source": "https://fi.linkedin.com/in/newshamodjrian",
+        "sourceName": "LinkedIn profile",
+        "points": [
+          3
+        ]
+      },
+      {
+        "short": "Glasgow",
+        "location": "Glasgow, United Kingdom",
+        "heading": "Glasgow",
+        "title": "SHAPE Sustainability Impact Projects",
+        "kind": "Academic collaboration",
+        "date": "2022",
+        "body": "Working with fellow Glasgow Caledonian University students, you participated in a project exploring how the university could engage young people in disadvantaged communities. The team received funding to develop its proposal.",
+        "tags": [
+          "Community engagement",
+          "Sustainability",
+          "Collaborative research"
+        ],
+        "source": "https://murcs.eu/news-blog/shape-sustainability-impact-projects/",
+        "sourceName": "MUrCS project record",
+        "points": [
+          4
+        ]
+      },
+      {
+        "short": "Espoo",
+        "location": "Espoo, Finland",
+        "heading": "Espoo",
+        "title": "Doctoral Researcher",
+        "kind": "Current research role",
+        "date": "Current · start date to confirm",
+        "body": "Doctoral researcher in Geoinformatics at Aalto University's Department of Built Environment. Your research interests connect urban climate, mobility, accessibility, environmental exposure and spatial modelling.",
+        "tags": [
+          "Geoinformatics",
+          "Urban climate",
+          "Active mobility",
+          "Accessibility"
+        ],
+        "source": "https://www.aalto.fi/en/people/newsha-modjrian",
+        "sourceName": "Aalto University profile",
+        "points": [
+          5
+        ]
+      }
+    ]
+  },
+  "academic": {
+    "places": [
+      {
+        "name": "Gorgan",
+        "lat": 36.846,
+        "lon": 54.443,
+        "zoom": 13.7
+      },
+      {
+        "name": "Tehran",
+        "lat": 35.7,
+        "lon": 51.39,
+        "zoom": 13.0
+      },
+      {
+        "name": "Glasgow",
+        "lat": 55.864,
+        "lon": -4.252,
+        "zoom": 13.6
+      },
+      {
+        "name": "Lahti",
+        "lat": 60.983,
+        "lon": 25.661,
+        "zoom": 12.5
+      },
+      {
+        "name": "Huelva",
+        "lat": 37.261,
+        "lon": -6.945,
+        "zoom": 12.5
+      },
+      {
+        "name": "Espoo / Aalto",
+        "lat": 60.184,
+        "lon": 24.827,
+        "zoom": 13.6
+      }
+    ],
+    "chapters": [
+      {
+        "short": "Gorgan",
+        "location": "Gorgan, Iran",
+        "heading": "Gorgan",
+        "title": "Where it all began",
+        "kind": "Early life and education",
+        "date": "Years to confirm",
+        "body": "I was born in Gorgan, where I completed high school before moving to Tehran for university.",
+        "points": [
+          0
+        ]
+      },
+      {
+        "short": "Tehran",
+        "location": "Tehran, Iran",
+        "heading": "Tehran",
+        "title": "Learning to understand space",
+        "kind": "Undergraduate education",
+        "date": "Dates to confirm",
+        "body": "I moved to Tehran to study urban planning at the University of Tehran. My interest in spatial design later developed through urban design and interior design projects.",
+        "points": [
+          1
+        ]
+      },
+      {
+        "short": "Glasgow",
+        "location": "Glasgow, Scotland",
+        "heading": "Glasgow",
+        "title": "Beyond borders",
+        "kind": "Erasmus Mundus Joint Master",
+        "date": "Dates to confirm",
+        "body": "My academic journey continued through the Erasmus Mundus MUrCS programme in Urban Climate and Sustainability, beginning in Glasgow.",
+        "points": [
+          2
+        ]
+      },
+      {
+        "short": "MUrCS",
+        "location": "Glasgow · Lahti · Huelva",
+        "heading": "Three cities",
+        "title": "One joint programme",
+        "kind": "Programme network",
+        "date": "Dates to confirm",
+        "body": "The programme brought together Glasgow Caledonian University, LAB University of Applied Sciences and the University of Huelva. The triangle represents the programme partnership, not a reconstruction of my travel itinerary.",
+        "points": [
+          2,
+          3,
+          4
+        ],
+        "triangle": true
+      },
+      {
+        "short": "Aalto",
+        "location": "Espoo, Finland",
+        "heading": "Finland",
+        "title": "Understanding cities in motion",
+        "kind": "Doctoral research",
+        "date": "Current · start date to confirm",
+        "body": "My research journey continues at Aalto University, working in Geoinformatics in the Department of Built Environment.",
+        "points": [
+          5
+        ]
+      }
+    ]
+  },
+  "publications": [
+    {
+      "year": 2026,
+      "type": "article",
+      "title": "Heat Stress Prediction in Glasgow: Integration of Historical Data With Machine Learning Models",
+      "citation": "Modjrian, N., Emmanuel, R. & Tenkanen, H. (2026). Transactions in GIS, 30(2), e70265.",
+      "url": "https://doi.org/10.1111/tgis.70265",
+      "link": "DOI"
+    },
+    {
+      "year": 2026,
+      "type": "conference",
+      "title": "Equity, heat exposure, and access to coastal cooling spaces: A risk assessment framework for Italian coastal cities",
+      "citation": "Modjrian, N. & Tenkanen, H. (2026). Conference contribution.",
+      "url": "https://research.aalto.fi/en/publications/equity-heat-exposure-and-access-to-coastal-cooling-spaces-a-risk-/",
+      "link": "Record"
+    },
+    {
+      "year": 2025,
+      "type": "conference",
+      "title": "Heat stress prediction in Glasgow: Integration of historical data with Machine Learning models",
+      "citation": "Modjrian, N., Tenkanen, H. & Emmanuel, R. (2025). International Conference on Urban Climate.",
+      "url": "https://doi.org/10.5194/icuc12-176",
+      "link": "DOI"
+    }
+  ],
+  "news": [
+    {
+      "date": "June 2026",
+      "type": "Award",
+      "title": "Best Poster Award · Mobile Tartu",
+      "summary": "Recognition for the work on equity, heat exposure and access to coastal cooling spaces, co-authored with Henrikki Tenkanen.",
+      "url": "https://research.aalto.fi/en/prizes/equity-heat-exposure-and-access-to-coastal-cooling-spaces/"
+    },
+    {
+      "date": "April 2026",
+      "type": "Publication",
+      "title": "Heat Stress Prediction in Glasgow",
+      "summary": "A study of vegetation, built form and thermal conditions combining historical data, machine learning and microclimate modelling.",
+      "url": "https://doi.org/10.1111/tgis.70265"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Spatial analysis",
+      "items": [
+        "GIS and geospatial data",
+        "Accessibility and network analysis"
+      ],
+      "evidence": "Research interests and earlier GIS consulting background. Specific software and proficiency levels to confirm."
+    },
+    {
+      "name": "Urban climate modelling",
+      "items": [
+        "Microclimate simulation",
+        "Thermal environments",
+        "ENVI-met"
+      ],
+      "evidence": "Methods reported in the Glasgow heat-stress publication."
+    },
+    {
+      "name": "Computational methods",
+      "items": [
+        "Machine learning",
+        "Artificial neural networks",
+        "Historical data integration"
+      ],
+      "evidence": "Methods reported in the Glasgow heat-stress publication."
+    },
+    {
+      "name": "Visualisation",
+      "items": [
+        "Cartography",
+        "Scientific figures",
+        "Spatial communication"
+      ],
+      "evidence": "Research and design practice; tool list to be confirmed."
+    },
+    {
+      "name": "Design & planning",
+      "items": [
+        "Urban planning",
+        "Urban design",
+        "Spatial and interior design"
+      ],
+      "evidence": "MUrCS author biography and the user-provided Arch Café project."
+    }
+  ]
+}

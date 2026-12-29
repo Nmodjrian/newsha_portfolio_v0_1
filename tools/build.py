@@ -14,14 +14,14 @@ def layout(file,title,body,dark=False,maps=False,scripts=()):
  map_css='<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css">' if maps else ''
  extra=''.join(f'<script {"type=module" if module else "defer"} src="assets/{name}"></script>' for name,module in scripts)
  return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Newsha Modjrian — doctoral researcher in urban climate, mobility and accessibility."><meta name="robots" content="noindex"><title>{E(title)} | Newsha Modjrian</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">{map_css}<script defer src="assets/site.js"></script>{extra}</head><body{' class="dark"' if dark else ''}><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="container top"><a class="brand" href="index.html" aria-label="Newsha Modjrian — home"><span class="monogram">nm.</span><span class="brandname">Newsha Modjrian</span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu +</button><nav id="navigation" aria-label="Main navigation">{links}<a class="cv-link" href="cv.html"{cv}>CV ↗</a></nav></div></header><main id="main">{body}</main><footer class="site-footer"><div class="container footer-grid"><div><div class="label">Contact</div><h2>Let's talk<br><i>research.</i></h2></div><div class="contact"><a href="mailto:{E(profile['email'])}">Email ↗</a><a href="{E(profile['profile'])}">Aalto research profile ↗</a><a href="{E(profile['linkedin'])}">LinkedIn ↗</a><a href="{E(profile['orcid'])}">ORCID ↗</a></div><div class="footnote">Newsha Modjrian · Personal research portfolio · Working draft</div></div></footer></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Newsha Modjrian — doctoral researcher in urban climate, mobility and accessibility."><meta name="robots" content="noindex"><title>{E(title)} | Newsha Modjrian</title><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">{map_css}<script defer src="assets/site.js"></script>{extra}</head><body{' class="dark"' if dark else ''}><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="container top"><a class="brand" href="index.html" aria-label="Newsha Modjrian — home"><span class="monogram">nm.</span><span class="brandname">Newsha Modjrian</span></a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu +</button><nav id="navigation" aria-label="Main navigation">{links}<a class="cv-link" href="cv.html"{cv}>CV ↗</a></nav></div></header><main id="main">{body}</main><footer class="site-footer"><div class="container footer-grid"><div><div class="label">Contact</div><h2>Let's talk<br><i>research.</i></h2></div><div class="contact"><a href="mailto:{E(profile['email'])}">Email ↗</a><a href="{E(profile['profile'])}">Aalto research profile ↗</a><a href="{E(profile['linkedin'])}">LinkedIn ↗</a><a href="{E(profile['orcid'])}">ORCID ↗</a></div><div class="footnote">Newsha Modjrian · Personal research portfolio · Public preview</div></div></footer></body></html>'''
 def write(file,title,body,dark=False,maps=False,scripts=()):
  (P/file).write_text(layout(file,title,body,dark,maps,scripts))
 def intro(label,title,body):return f'<section class="container intro-page"><div><div class="label">{E(label)}</div><h1>{title}</h1></div><p>{body}</p></section>'
 def head(label,title,p=''):return f'<div class="section-heading"><div><div class="label">{label}</div><h2>{title}</h2></div><p>{p}</p></div>'
 def chips(items):return '<div class="chips">'+''.join(f'<span class="chip">{E(s)}</span>' for s in items)+'</div>'
 def news():return ''.join(f'<article class="news-row"><div class="label">{E(n["date"])}<br>{E(n["type"])}</div><div><h3>{E(n["title"])}</h3><p>{E(n["summary"])}</p></div><a href="{E(n["url"])}">Source ↗</a></article>' for n in D['news'])
-def pubs():return ''.join(f'<article class="output" data-type="{E(p["type"])}"><div class="label">{p["year"]}<br>{E(p["type"])}</div><div><h3>{E(p["title"])}</h3><p>{E(p["citation"])}</p></div><a href="{E(p["url"])}">{E(p["link"])} ↗</a></article>' for p in D['publications'])
+def pubs():return ''.join(f'<article class="output" data-type="{E(p["type"])}"><div class="label">{p["year"]}<br>{"Journal article" if p["type"]=="article" else "Conference abstract"}</div><div><h3>{E(p["title"])}</h3><p>{E(p["citation"])}</p></div><a href="{E(p["url"])}">{E(p["link"])} ↗</a></article>' for p in D['publications'])
 themes = D['research']['themes']
 def theme(n,p):return f'<article class="theme"><h3>{E(n)}</h3><p>{E(p)}</p></article>'
 
@@ -237,8 +237,34 @@ design=f"""<div class="container cafe">
 <section class="cafe-elevation"><h2>Façade <i>study.</i></h2>{plate(5)}</section>
 <a class="plain" href="about.html">← About Me</a></div>"""
 write('design.html','Design archive',design)
-cv=intro('Selected academic profile','Newsha<br><i>Modjrian.</i>','Doctoral researcher · Aalto University · Department of Built Environment')
-cv+=f'''<section class="container cv section"><p><a href="mailto:{E(profile['email'])}">{E(profile['email'])}</a> · <a href="{E(profile['profile'])}">Aalto profile ↗</a></p><button class="btn print">Print / Save as PDF</button><p class="status">Selected CV draft. Full dates, employment, qualifications and achievements still need to be added from your CV.</p><article><h2>Research interests</h2><p>Urban climate, sustainable mobility, active travel, accessibility, environmental exposure and spatial modelling.</p></article><article><h2>Academic background</h2><p>Aalto University · Doctoral researcher, Geoinformatics</p><p>Erasmus Mundus · Urban Climate and Sustainability (MUrCS)</p><p>University of Tehran · Undergraduate studies in Urban Planning</p></article><article><h2>Recognition</h2><p>2026 · <a href="{E(D['news'][0]['url'])}">Best Poster Award, Mobile Tartu.</a></p></article><article><h2>Selected outputs</h2>{pubs()}</article><article><h2>Professional experience</h2><p>Current and prior experiences are presented in the <a href="experience.html">professional experience map</a>. Complete dates and roles to confirm.</p></article></section>'''
+cv=intro('Academic CV','Newsha<br><i>Modjrian.</i>',E(' · '.join(profile[k] for k in ('position','institution','department'))))
+cv+=f"""<section class="container cv section">
+<p><a href="mailto:{E(profile['email'])}">{E(profile['email'])}</a> · <a href="{E(profile['profile'])}">Aalto profile ↗</a> · <a href="{E(profile['orcid'])}">ORCID ↗</a></p>
+<button class="btn print">Print / Save as PDF</button>
+<article><h2>Research interests</h2><p>{E(', '.join(name for name,description in themes))}</p>
+<a class="plain" href="research.html#projects">Current projects ↗</a></article>
+<article><h2>Education</h2>"""
+for ch in reversed(D['academic']['chapters']):
+ if ch.get('triangle'):
+  cv+=f"<h3>Erasmus Mundus MUrCS · {E(ch['date'])}</h3>"
+ for degree in (ch.get('degrees',[]) if ch.get('triangle') else reversed(ch.get('degrees',[]))):
+  period=E(degree['period'])+' · ' if 'period' in degree else ''
+  cv+=f"""<p>{period}<strong>{E(degree.get('institution',ch['title']))}</strong><br>{E(degree['degree'])}</p>"""
+cv+='''<a class="plain" href="journey.html">Academic Journey ↗</a></article>
+<article><h2>Professional experience</h2>'''
+for role in D['experience']['chapters']:
+ location=' · '+E(role['location']) if role['points'] else ''
+ cv+=f"""<p><strong>{E(role['title'])}</strong> · {E(role['organisation'])}<br>{E(role['date'])}{location}</p>"""
+cv+='''<a class="plain" href="experience.html">Roles and responsibilities ↗</a></article>
+<article><h2>Selected publications and abstracts</h2>'''+pubs()+'''<a class="plain" href="research.html#publications">Research &amp; Publications ↗</a></article>
+<article><h2>Recognition</h2>'''
+for award in D['news']:
+ if award['type']=='Award':
+  cv+=f"""<p>{E(award.get('detailDate',award['date']))} · <a href="{E(award['url'])}">{E(award['title'])} ↗</a></p>"""
+cv+='''</article><article><h2>Skills and languages</h2>'''
+cv+=chips([area['name'] for area in catalog['categories']])
+cv+='<p>'+E(' · '.join(f'{name} ({level})' for name,level in catalog['languages']))+'</p>'
+cv+='<a class="plain" href="skills.html">Technical skills and credentials ↗</a></article></section>'
 write('cv.html','Academic CV',cv)
 (P/'.nojekyll').touch()
 print('Generated',len(list(P.glob('*.html'))),'pages.')

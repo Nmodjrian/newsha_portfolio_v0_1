@@ -227,3 +227,13 @@
   .journal-tools button{padding-inline:8px;font-size:11px}
   .journal-article nav a{max-width:100%}
 }
+
+.cv h3{font-size:23px}
+.cv article>p+p{margin-top:16px}
+.cv article>.plain{margin-top:10px}
+.cv .output .label,.paper-zone .output .label{letter-spacing:.04em}
+@media print{
+  .cv article{break-inside:auto}
+  .cv h2,.cv h3{break-after:avoid}
+  .cv p,.cv .output{break-inside:avoid}
+}

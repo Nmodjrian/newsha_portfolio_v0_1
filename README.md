@@ -1,6 +1,6 @@
-# Newsha Modjrian — portfolio draft
+# Newsha Modjrian — portfolio preview
 
-Version 0.1 · working draft. An original academic portfolio built around **Cities in Motion**, with architectural monochrome design, urban morphology, spatial storytelling and a learning diary.
+Version 0.8 · public preview. An original academic portfolio built around **Cities in Motion**, with architectural monochrome design, urban morphology, spatial storytelling and a learning diary.
 
 ## Preview
 
@@ -12,15 +12,16 @@ python3 -m http.server 8000
 
 Open http://localhost:8000. The animated city-model illustration works offline; live figure-ground maps require internet access (MapLibre on unpkg and OpenFreeMap vector tiles). The fallback geographic outlines use Natural Earth public-domain data and are intentionally simplified. The city layers, paths and climatic contours on the landing page are conceptual; they are not research results or observed motion.
 
-## Draft repository, then publication
+## GitHub Pages preview
 
-1. Create a repository named `YOUR-USERNAME.github.io` in your GitHub account. Start private while editing and reviewing content. (GitHub Pages on a private repository may require an eligible plan; a published Pages site can be public even when its repository is private.)
-2. Add the entire contents of this folder to the repository root, including `.nojekyll`, `assets/`, `content/`, `tools/`.
-3. Commit changes on `main`, and create later branches or pull requests for each page.
-4. Only when ready to launch, confirm the approved public content and choose repository **Settings → Pages → Deploy from a branch → main → /(root)**. See https://docs.github.com/en/pages/quickstart.
-5. The user-site URL will be https://YOUR-USERNAME.github.io/. Review privacy, copyright, and data credits first. Every draft HTML page currently includes a `noindex` meta tag. This is not access control. Remove it in `tools/build.py` and rebuild only when ready for public indexing.
+The project site is hosted at [Cities in Motion](https://nmodjrian.github.io/newsha_portfolio_v0_1/).
+Keep links relative to the document so they resolve beneath the repository path.
+The generated files and `.nojekyll` belong in the repository root.
+Review the generated changes before pushing to `main`. The repository workflow
+validates files, and GitHub Pages handles deployment.
 
-No publishing action is automated in this draft; the GitHub workflow only validates source changes.
+Keep the shared `noindex` tag in `tools/build.py` during the public preview.
+It does not restrict access to the site, repository or commit history.
 
 ## Editing the site
 

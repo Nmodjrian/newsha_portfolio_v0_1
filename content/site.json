@@ -318,7 +318,19 @@
       "title": "Heat Stress Prediction in Glasgow: Integration of Historical Data With Machine Learning Models",
       "citation": "Modjrian, N., Emmanuel, R. & Tenkanen, H. (2026). Transactions in GIS, 30(2), e70265.",
       "url": "https://doi.org/10.1111/tgis.70265",
-      "link": "DOI"
+      "link": "DOI",
+      "authors": [
+        "Newsha Modjrian",
+        "Rohinton Emmanuel",
+        "Henrikki Tenkanen"
+      ],
+      "published": "11 April 2026",
+      "venue": "Transactions in GIS, 30(2), e70265 · April 2026",
+      "feature": {
+        "title": "Heat stress in Glasgow",
+        "body": "How do trees and buildings shape heat stress? We combined historical spatial data with neural network predictions and ENVI-met simulations to study greening scenarios on vacant and derelict land in Glasgow.",
+        "figures": []
+      }
     },
     {
       "year": 2026,
@@ -326,7 +338,19 @@
       "title": "Equity, heat exposure, and access to coastal cooling spaces: A risk assessment framework for Italian coastal cities",
       "citation": "Modjrian, N. & Tenkanen, H. (2026). Conference contribution.",
       "url": "https://research.aalto.fi/en/publications/equity-heat-exposure-and-access-to-coastal-cooling-spaces-a-risk-/",
-      "link": "Record"
+      "link": "Record",
+      "authors": [
+        "Newsha Modjrian",
+        "Henrikki Tenkanen"
+      ],
+      "published": "2026",
+      "venue": "World Planning Schools Congress, p. 103",
+      "event": "Helsinki, Espoo and Tampere, Finland · 29 June – 3 July 2026",
+      "feature": {
+        "title": "Access to coastal cooling in Italy",
+        "body": "Who can reach cooler spaces on the coast during periods of heat? This conference abstract presents a framework for assessing heat exposure and equitable access to coastal cooling in Italian cities.",
+        "figures": []
+      }
     },
     {
       "year": 2025,
@@ -334,7 +358,16 @@
       "title": "Heat stress prediction in Glasgow: Integration of historical data with Machine Learning models",
       "citation": "Modjrian, N., Tenkanen, H. & Emmanuel, R. (2025). International Conference on Urban Climate.",
       "url": "https://doi.org/10.5194/icuc12-176",
-      "link": "DOI"
+      "link": "DOI",
+      "authors": [
+        "Newsha Modjrian",
+        "Henrikki Tenkanen",
+        "Rohinton Emmanuel"
+      ],
+      "published": "21 May 2025",
+      "venue": "12th International Conference on Urban Climate · ICUC12-176",
+      "event": "Rotterdam, Netherlands · 7–11 July 2025",
+      "record": "https://meetingorganizer.copernicus.org/ICUC12/ICUC12-176.html"
     }
   ],
   "news": [
@@ -343,14 +376,18 @@
       "type": "Award",
       "title": "Best Poster Award · Mobile Tartu",
       "summary": "Recognition for the work on equity, heat exposure and access to coastal cooling spaces, co-authored with Henrikki Tenkanen.",
-      "url": "https://research.aalto.fi/en/prizes/equity-heat-exposure-and-access-to-coastal-cooling-spaces/"
+      "url": "https://research.aalto.fi/en/prizes/equity-heat-exposure-and-access-to-coastal-cooling-spaces/",
+      "detailDate": "10 June 2026",
+      "detail": "The University of Tartu awarded me the Best Poster Award at Mobile Tartu for work with Henrikki Tenkanen on heat exposure and access to coastal cooling spaces in Italian cities."
     },
     {
       "date": "April 2026",
       "type": "Publication",
       "title": "Heat Stress Prediction in Glasgow",
       "summary": "A study of vegetation, built form and thermal conditions combining historical data, machine learning and microclimate modelling.",
-      "url": "https://doi.org/10.1111/tgis.70265"
+      "url": "https://doi.org/10.1111/tgis.70265",
+      "detailDate": "11 April 2026",
+      "detail": "Transactions in GIS published our article on predicting heat stress in Glasgow online."
     }
   ],
   "skills": [
@@ -398,5 +435,39 @@
       ],
       "evidence": "MUrCS author biography and the user-provided Arch Café project."
     }
-  ]
+  ],
+  "research": {
+    "themes": [
+      [
+        "Urban climate",
+        "Thermal environments, heat stress and microclimate."
+      ],
+      [
+        "Sustainable mobility and active travel",
+        "Walking, cycling and everyday urban movement."
+      ],
+      [
+        "Accessibility",
+        "Access to destinations, opportunities and environmental resources."
+      ],
+      [
+        "Environmental exposure",
+        "Environmental conditions experienced along everyday journeys."
+      ],
+      [
+        "Spatial modelling",
+        "Geospatial and computational methods for understanding urban systems."
+      ]
+    ],
+    "projects": [
+      {
+        "name": "MAPICO",
+        "title": "Mapping commute-related carbon emissions with high spatial resolution using big data and Bayesian approaches",
+        "period": "1 September 2023 – 31 August 2027",
+        "role": "Project member",
+        "summary": "How do carbon emissions from commuting vary within a city? MAPICO uses large datasets and Bayesian methods to map those differences at a fine spatial scale.",
+        "url": "https://research.aalto.fi/en/projects/mapping-commute-related-carbon-emissions-with-high-spatial-resolu/"
+      }
+    ]
+  }
 }

@@ -20,8 +20,8 @@ def intro(label,title,body):return f'<section class="container intro-page"><div>
 def head(label,title,p=''):return f'<div class="section-heading"><div><div class="label">{label}</div><h2>{title}</h2></div><p>{p}</p></div>'
 def chips(items):return '<div class="chips">'+''.join(f'<span class="chip">{E(s)}</span>' for s in items)+'</div>'
 def news():return ''.join(f'<article class="news-row"><div class="label">{E(n["date"])}<br>{E(n["type"])}</div><div><h3>{E(n["title"])}</h3><p>{E(n["summary"])}</p></div><a href="{E(n["url"])}">Source ↗</a></article>' for n in D['news'])
-def pubs(filter=False):return ('''<div class="filterbar"><label class="visually-hidden" for="publication-search">Search publications</label><input id="publication-search" placeholder="Search title, author or year"><label class="visually-hidden" for="publication-type">Output type</label><select id="publication-type"><option value="all">All outputs</option><option value="article">Journal articles</option><option value="conference">Conference contributions</option></select></div><p id="pub-status" class="small muted" aria-live="polite">3 selected outputs</p>''' if filter else '')+''.join(f'<article class="output" data-type="{E(p["type"])}"><div class="label">{p["year"]}<br>{E(p["type"])}</div><div><h3>{E(p["title"])}</h3><p>{E(p["citation"])}</p></div><a href="{E(p["url"])}">{E(p["link"])} ↗</a></article>' for p in D['publications'])
-themes = [('Urban climate','Thermal environments, heat stress and microclimate.'),('Sustainable mobility and active travel','Walking, cycling and everyday urban movement.'),('Accessibility','Access to destinations, opportunities and environmental resources.'),('Environmental exposure','Environmental conditions experienced along everyday journeys.'),('Spatial modelling','Geospatial and computational methods for understanding urban systems.')]
+def pubs():return ''.join(f'<article class="output" data-type="{E(p["type"])}"><div class="label">{p["year"]}<br>{E(p["type"])}</div><div><h3>{E(p["title"])}</h3><p>{E(p["citation"])}</p></div><a href="{E(p["url"])}">{E(p["link"])} ↗</a></article>' for p in D['publications'])
+themes = D['research']['themes']
 def theme(n,p):return f'<article class="theme"><h3>{E(n)}</h3><p>{E(p)}</p></article>'
 
 # Landing: the original interactive exploded drawing, expanded with conceptual climatic contours.
@@ -96,10 +96,65 @@ experience+=f"""<section class="container story career" aria-label="Career timel
 <script type="application/json" id="career-data">{json.dumps(places,ensure_ascii=False)}</script>
 <div class="paper-zone"><section class="container story-end"><a class="plain" href="cv.html">Academic CV ↗</a></section></div>"""
 write('experience.html','Professional Experience',experience,True,True,[('career.js',True)])
-research=intro('Research & Publications','Cities in<br><i>motion.</i>','Researching the relationship between urban environments, human movement and environmental exposure.')
-research+=f'''<section class="container section">{head('Research themes','Questions and <i>methods.</i>','My research interests connect five complementary areas.')}<div class="themes">'''
-research+=''.join(theme(*item) for item in themes)
-research+=f'''</div></section><section class="container section">{head('Selected work','Research <i>projects.</i>','Selected published and presented research. Replace the illustrative artwork with approved research figures as the project pages develop.')}<div class="projects"><article class="project"><div class="project-art"><img src="assets/heat.svg" alt="Illustrative contour artwork, not empirical data"></div><h3>Heat stress prediction in Glasgow</h3><p>Research combining historical geospatial data, machine learning and microclimate simulations to examine heat stress and greening scenarios.</p><a class="plain" href="https://doi.org/10.1111/tgis.70265">Read the paper ↗</a></article><article class="project"><div class="project-art"><img src="assets/coast.svg" alt="Illustrative coastline and access artwork, not empirical data"></div><h3>Equity and access to coastal cooling spaces</h3><p>A risk assessment framework for Italian coastal cities, examining heat exposure and access to cooling spaces.</p><a class="plain" href="{E(D['publications'][1]['url'])}">Research record ↗</a></article></div></section><section class="container section" id="publications">{head('Academic archive','Selected <i>publications.</i>','Browse research outputs by title, type or year. The full bibliography will be added from the CV and research profile.')}{pubs(True)}<a class="plain" href="{E(profile['profile'])}">Aalto research profile ↗</a></section><section class="container section" id="news">{head('Academic updates','Research in <i>progress.</i>','Conferences, awards, publications and professional milestones.')}{news()}</section>'''
+def research_figure(fig):
+ if fig.get('approved') is not True:
+  return ''
+ return f"""<figure><img src="{E(fig['src'])}" alt="{E(fig['alt'])}" loading="lazy">
+ <figcaption>{E(fig['caption'])} · {E(fig['credit'])}</figcaption></figure>"""
+
+def publication(item):
+ url=item['url']
+ link='DOI '+url.split('doi.org/')[1] if url.startswith('https://doi.org/') else 'Aalto record'
+ event=f"<p>Conference · {E(item['event'])}</p>" if 'event' in item else ''
+ record=f"""<a href="{E(item['record'])}">Conference record ↗</a>""" if 'record' in item else ''
+ date='Online' if item['type']=='article' else 'Published'
+ return f"""<article class="output" data-type="{E(item['type'])}">
+ <div class="label">{date}<br>{E(item['published'])}</div>
+ <div><h4>{E(item['title'])}</h4>
+ <p>{E(', '.join(item['authors']))}</p><p><i>{E(item['venue'])}</i></p>{event}
+ <div class="research-links"><a href="{E(url)}">{E(link)} ↗</a>{record}</div></div></article>"""
+
+research=intro('Research & Publications','Cities in<br><i>motion.</i>','How do the streets we travel and the places we can reach shape our exposure to heat? I study these questions through spatial analysis and modelling.')
+research+=f"""<div class="container research-page">
+<nav class="research-links research-index" aria-label="On this page">
+<a href="#interests">Interests</a><a href="#projects">Current projects</a>
+<a href="#featured">Featured research</a><a href="#publications">Publications</a>
+<a href="#abstracts">Conference abstracts</a><a href="#news">News &amp; awards</a></nav>
+<section class="section" id="interests">{head('Research interests','Themes and <i>methods.</i>')}
+<div class="themes">{''.join(theme(*item) for item in themes)}</div></section>
+<section class="section" id="projects">{head('Current projects','Work in <i>progress.</i>')}"""
+for project in D['research']['projects']:
+ research+=f"""<article class="projects project"><div><div class="label">{E(project['name'])} · {E(project['role'])}</div>
+ <h3>{E(project['title'])}</h3></div><div><p>{E(project['summary'])}</p>
+ <p>Project period · {E(project['period'])}</p><a class="plain" href="{E(project['url'])}">Project at Aalto ↗</a></div></article>"""
+research+=f"""</section><section class="section" id="featured">{head('Featured research','Heat and <i>access.</i>')}<div class="projects">"""
+for item in D['publications']:
+ feature=item.get('feature')
+ if not feature: continue
+ label='Journal article' if item['type']=='article' else 'Conference abstract'
+ research+=f"""<article class="project"><div class="label">{label} · {item['year']}</div>
+ <h3>{E(feature['title'])}</h3><p>{E(feature['body'])}</p>
+{''.join(research_figure(fig) for fig in feature['figures'])}
+ <a class="plain" href="{E(item['url'])}">View {label.lower()} ↗</a></article>"""
+research+=f"""</div></section><section class="section" id="publications">
+{head('Academic archive','Selected <i>publications.</i>')}
+<div class="research-links"><a href="{E(profile['orcid'])}">ORCID {E(profile['orcid'].split('/')[-1])} ↗</a>
+<a href="{E(profile['profile'])}">Aalto research profile ↗</a></div>
+<div class="filterbar"><label class="visually-hidden" for="publication-search">Search publications</label>
+<input type="search" id="publication-search" placeholder="Search title, author, year or DOI">
+<label class="visually-hidden" for="publication-type">Output type</label>
+<select id="publication-type"><option value="all">All outputs</option><option value="article">Journal articles</option>
+<option value="conference">Conference abstracts</option></select></div>
+<p id="pub-status" class="small muted" role="status">{len(D['publications'])} selected outputs</p>"""
+for kind,anchor,title in [('article','articles','Peer-reviewed journal articles'),('conference','abstracts','Conference abstracts')]:
+ research+=f'<section class="publication-group" id="{anchor}"><h3>{title}</h3>'
+ research+=''.join(publication(item) for item in D['publications'] if item['type']==kind)+'</section>'
+research+=f"""</section><section class="section" id="news">{head('Academic updates','News and <i>awards.</i>')}"""
+for n in D['news']:
+ research+=f"""<article class="news-row"><div class="label">{E(n.get('detailDate',n['date']))}<br>{E(n['type'])}</div>
+ <div><h3>{E(n['title'])}</h3><p>{E(n.get('detail',n['summary']))}</p></div>
+ <a href="{E(n['url'])}">{E(n['type'])} record ↗</a></article>"""
+research+='</section></div>'
 write('research.html','Research & Publications',research)
 skills=intro('Technical Skills','Tools for<br><i>understanding cities.</i>','Methods and design capabilities, linked to documented projects where evidence is available.')
 skills+='''<section class="container section split"><div><div class="skill-diagram" id="skill-graph" aria-label="Interactive skills network"></div><div class="skill-controls" id="skill-controls"></div></div><div class="skill-detail"><div class="label">Skill area</div><h3 id="skill-title">Spatial analysis</h3><div id="skill-items"></div><p id="skill-evidence"></p><p class="status">This is an initial taxonomy, not a proficiency assessment. The complete tools and methods list will be confirmed from your experience and CV.</p><a class="plain" href="research.html#publications">Explore related research ↗</a></div></section><script type="application/json" id="skill-data">'''+json.dumps(D['skills'],ensure_ascii=False).replace('</','<\/')+'</script>'
